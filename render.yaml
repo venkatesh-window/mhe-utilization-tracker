@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: caterpillar-mhe-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: SKYNAV_API_URL
+        sync: false
+      - key: SKYNAV_AUTHORIZATION_KEY
+        sync: false
+      - key: SKYNAV_AUTH_HEADER
+        value: Authorization
+      - key: SKYNAV_AUTH_SCHEME
+        value: ""
+      - key: SKYNAV_HTTP_METHOD
+        value: GET
+      - key: SKYNAV_POLL_INTERVAL_SECONDS
+        value: "3"
+      - key: SKYNAV_TIMEOUT_SECONDS
+        value: "10"
+      - key: SKYNAV_AUTO_START
+        value: "true"
+      - key: SKYNAV_SPEED_UNIT
+        value: kmh
+      - key: SKYNAV_TIMEZONE_OFFSET
+        value: "+05:30"
+      - key: SKYNAV_ALLOWED_HOSTS
+        value: .skynavgps.com
+      - key: SKYNAV_WEBHOOK_SECRET
+        sync: false
+      - key: APP_CONTROL_API_KEY
+        sync: false

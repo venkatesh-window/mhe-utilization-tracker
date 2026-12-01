@@ -1,0 +1,291 @@
+[
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095568,
+    "longitude": 79.902571,
+    "timestamp": "2026-11-18T10:00:00.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095771,
+    "longitude": 79.902564,
+    "timestamp": "2026-11-18T10:00:02.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095978,
+    "longitude": 79.902534,
+    "timestamp": "2026-11-18T10:00:05.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096185,
+    "longitude": 79.902551,
+    "timestamp": "2026-11-18T10:00:07.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096335,
+    "longitude": 79.902554,
+    "timestamp": "2026-11-18T10:00:10.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096333,
+    "longitude": 79.902751,
+    "timestamp": "2026-11-18T10:00:12.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096349,
+    "longitude": 79.902949,
+    "timestamp": "2026-11-18T10:00:15.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096351,
+    "longitude": 79.90316,
+    "timestamp": "2026-11-18T10:00:17.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096349,
+    "longitude": 79.903375,
+    "timestamp": "2026-11-18T10:00:20.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096614,
+    "longitude": 79.903565,
+    "timestamp": "2026-11-18T10:00:22.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 14
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096338,
+    "longitude": 79.903763,
+    "timestamp": "2026-11-18T10:00:25.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096349,
+    "longitude": 79.903968,
+    "timestamp": "2026-11-18T10:00:27.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096366,
+    "longitude": 79.90418,
+    "timestamp": "2026-11-18T10:00:30.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096374,
+    "longitude": 79.904392,
+    "timestamp": "2026-11-18T10:00:32.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096402,
+    "longitude": 79.904608,
+    "timestamp": "2026-11-18T10:00:35.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096462,
+    "longitude": 79.904608,
+    "timestamp": "2026-11-18T10:00:37.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09656,
+    "longitude": 79.90461,
+    "timestamp": "2026-11-18T10:00:40.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096674,
+    "longitude": 79.904623,
+    "timestamp": "2026-11-18T10:00:42.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096791,
+    "longitude": 79.904634,
+    "timestamp": "2026-11-18T10:00:45.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096929,
+    "longitude": 79.904627,
+    "timestamp": "2026-11-18T10:00:47.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097086,
+    "longitude": 79.904616,
+    "timestamp": "2026-11-18T10:00:50.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097264,
+    "longitude": 79.904616,
+    "timestamp": "2026-11-18T10:00:52.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09744,
+    "longitude": 79.904631,
+    "timestamp": "2026-11-18T10:00:55.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  }
+
+  ,{
+    "vehicleId": "MH002",
+    "latitude": 13.095568,
+    "longitude": 79.902571,
+    "timestamp": "2026-11-18T10:00:00.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09564,
+    "longitude": 79.902578,
+    "timestamp": "2026-11-18T10:00:02.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095713,
+    "longitude": 79.902565,
+    "timestamp": "2026-11-18T10:00:05.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095784,
+    "longitude": 79.90258,
+    "timestamp": "2026-11-18T10:00:07.500Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095855,
+    "longitude": 79.902566,
+    "timestamp": "2026-11-18T10:00:10.000Z",
+    "speed": 3.5,
+    "heading": 0,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09586,
+    "longitude": 79.902645,
+    "timestamp": "2026-11-18T10:00:12.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095853,
+    "longitude": 79.902719,
+    "timestamp": "2026-11-18T10:00:15.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095859,
+    "longitude": 79.902792,
+    "timestamp": "2026-11-18T10:00:17.500Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095854,
+    "longitude": 79.902866,
+    "timestamp": "2026-11-18T10:00:20.000Z",
+    "speed": 3.8,
+    "heading": 90,
+    "accuracy": 2.5
+  }
+]

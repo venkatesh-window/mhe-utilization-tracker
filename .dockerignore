@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+/client/
+**/node_modules/
+/data/
+/scripts/
+**/bin/
+**/obj/
+**/TestResults/
+/publish/
+*.log
+*.md
+*.docx
+.vs/
+.vscode/

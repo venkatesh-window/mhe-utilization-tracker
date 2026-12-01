@@ -1,0 +1,311 @@
+{
+  "facility": "Caterpillar India Manufacturing Facility - Thiruvallur",
+  "center": [13.096400, 79.904400],
+  "landmarks": [
+    {
+      "id": "L01",
+      "name": "YOU ARE HERE",
+      "shortName": "YOU ARE HERE",
+      "category": "Main Checkpoint",
+      "type": "checkpoint",
+      "coordinates": [13.093553, 79.907792],
+      "badgeColor": "#ef4444",
+      "textColor": "#ffffff",
+      "description": "Main Inbound & Outbound Facility Gate / Security Checkpoint. Starting origin for all inbound material handler and delivery truck routes."
+    },
+    {
+      "id": "L02",
+      "name": "Hourly Patrol, Whistle",
+      "shortName": "Hourly Patrol",
+      "category": "Security Post",
+      "type": "patrol",
+      "coordinates": [13.099093, 79.906944],
+      "badgeColor": "#facc15",
+      "textColor": "#0f172a",
+      "description": "Northeast Perimeter Security Post & Hourly Patrol Checkpoint with boom barrier and active whistle dispatch."
+    },
+    {
+      "id": "L03",
+      "name": "SCRAP YD",
+      "shortName": "SCRAP YD",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.098745, 79.902582],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Scrap Material Processing & Salvage Yard. Northwest turnaround point before North Perimeter service road."
+    },
+    {
+      "id": "L04",
+      "name": "AMT",
+      "shortName": "AMT",
+      "category": "Manufacturing Block",
+      "type": "building",
+      "coordinates": [13.099123, 79.903517],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Advanced Manufacturing & Tooling / Transmission Assembly Facility."
+    },
+    {
+      "id": "L05",
+      "name": "PT DOCK",
+      "shortName": "PT DOCK",
+      "category": "Loading Dock",
+      "type": "dock",
+      "coordinates": [13.099108, 79.904163],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Powertrain Receiving & Dispatch Loading Dock on North Perimeter Road."
+    },
+    {
+      "id": "L06",
+      "name": "SFO DOCK",
+      "shortName": "SFO DOCK",
+      "category": "Loading Dock",
+      "type": "dock",
+      "coordinates": [13.099096, 79.904663],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Specialized Fabrication Operations (SFO) Loading Dock. Entrance point into Central Alley (R06)."
+    },
+    {
+      "id": "L07",
+      "name": "ILC H2K (North)",
+      "shortName": "ILC H2K",
+      "category": "Logistics Center",
+      "type": "building",
+      "coordinates": [13.099084, 79.905179],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Internal Logistics Center - North H2K Hub servicing fabrication line deliveries."
+    },
+    {
+      "id": "L08",
+      "name": "RI ENG YD",
+      "shortName": "RI ENG YD",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.099076, 79.905817],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Receiving & Inspection (RI) Engine Staging Yard."
+    },
+    {
+      "id": "L09",
+      "name": "HEX LSC2 DOCK",
+      "shortName": "HEX LSC2 DOCK",
+      "category": "Loading Dock",
+      "type": "dock",
+      "coordinates": [13.098682, 79.906216],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Hydraulic Excavator Logistics Supply Chain Dock 2 with dedicated boom barrier."
+    },
+    {
+      "id": "L10",
+      "name": "HEX YD 2",
+      "shortName": "HEX YD 2",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.098770, 79.903700],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Hydraulic Excavator Marshalling & Sub-assembly Yard 2."
+    },
+    {
+      "id": "L11",
+      "name": "PT YD",
+      "shortName": "PT YD",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.098761, 79.904062],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Powertrain Components Marshalling Yard."
+    },
+    {
+      "id": "L12",
+      "name": "HEX LSC 3",
+      "shortName": "HEX LSC 3",
+      "category": "Logistics Center",
+      "type": "building",
+      "coordinates": [13.098278, 79.903320],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Hydraulic Excavator Logistics Supply Chain Center 3."
+    },
+    {
+      "id": "L13",
+      "name": "BHL",
+      "shortName": "BHL",
+      "category": "Manufacturing Plant",
+      "type": "building",
+      "coordinates": [13.097251, 79.904351],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Backhoe Loader (BHL) Main Assembly Plant. Central production facility."
+    },
+    {
+      "id": "L14",
+      "name": "LSC 4",
+      "shortName": "LSC 4",
+      "category": "Logistics Center",
+      "type": "building",
+      "coordinates": [13.097241, 79.902002],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Logistics Supply Chain Block 4 on the Western compound."
+    },
+    {
+      "id": "L15",
+      "name": "HEX FG",
+      "shortName": "HEX FG",
+      "category": "Finished Goods Yard",
+      "type": "yard",
+      "coordinates": [13.097007, 79.901743],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Hydraulic Excavator Finished Goods Inspection & Parking Yard."
+    },
+    {
+      "id": "L16",
+      "name": "ILC H2K (West)",
+      "shortName": "ILC H2K",
+      "category": "Logistics Center",
+      "type": "building",
+      "coordinates": [13.096675, 79.902605],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Internal Logistics Center - West H2K Distribution Hub at junction of R03, R04, and R05."
+    },
+    {
+      "id": "L17",
+      "name": "HYD OIL",
+      "shortName": "HYD OIL",
+      "category": "Storage / Utilities",
+      "type": "storage",
+      "coordinates": [13.096272, 79.902747],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Hydraulic Oil Bulk Storage & Fluid Dispensing Station."
+    },
+    {
+      "id": "L18",
+      "name": "LPG",
+      "shortName": "LPG",
+      "category": "Hazardous Storage",
+      "type": "storage",
+      "coordinates": [13.096257, 79.903402],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "LPG Bulk Tank Yard & Gas Distribution Station."
+    },
+    {
+      "id": "L19",
+      "name": "OHT FG",
+      "shortName": "OHT FG",
+      "category": "Finished Goods Yard",
+      "type": "yard",
+      "coordinates": [13.095743, 79.902988],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Off-Highway Truck (OHT) Finished Goods Yard & Pre-Delivery Inspection Area."
+    },
+    {
+      "id": "L20",
+      "name": "TOOLS",
+      "shortName": "TOOLS",
+      "category": "Workshop / Crib",
+      "type": "building",
+      "coordinates": [13.096323, 79.904898],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Central Tooling Store, Fixture Crib & Maintenance Junction (connecting R06, R05, and R07)."
+    },
+    {
+      "id": "L21",
+      "name": "TIRE YD",
+      "shortName": "TIRE YD",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.096329, 79.905595],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Heavy Equipment Tire Marshalling & Wheel Sub-Assembly Yard."
+    },
+    {
+      "id": "L22",
+      "name": "ILC H2K (East)",
+      "shortName": "ILC H2K",
+      "category": "Logistics Center",
+      "type": "building",
+      "coordinates": [13.096629, 79.905800],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Internal Logistics Center - East Fabrication Support Hub."
+    },
+    {
+      "id": "L23",
+      "name": "ATP",
+      "shortName": "ATP",
+      "category": "Process Plant",
+      "type": "building",
+      "coordinates": [13.095548, 79.906360],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Assembly & Testing Process (ATP) Quality Verification Facility along R07."
+    },
+    {
+      "id": "L24",
+      "name": "FUEL YD",
+      "shortName": "FUEL YD",
+      "category": "Fuel Station",
+      "type": "storage",
+      "coordinates": [13.095911, 79.906684],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Diesel & Industrial Fuel Dispensing Station along East Road (R02)."
+    },
+    {
+      "id": "L25",
+      "name": "BODY YD",
+      "shortName": "BODY YD",
+      "category": "Storage Yard",
+      "type": "yard",
+      "coordinates": [13.095472, 79.907421],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Chassis & Dump Body Fabrication Storage Yard."
+    },
+    {
+      "id": "L26",
+      "name": "AFM",
+      "shortName": "AFM",
+      "category": "Manufacturing Plant",
+      "type": "building",
+      "coordinates": [13.094473, 79.907616],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Axle & Fabrications Manufacturing (AFM) Facility."
+    },
+    {
+      "id": "L27",
+      "name": "RI LSC1 DOCK",
+      "shortName": "RI LSC1 DOCK",
+      "category": "Loading Dock",
+      "type": "dock",
+      "coordinates": [13.094099, 79.905890],
+      "badgeColor": "#fbbf24",
+      "textColor": "#0f172a",
+      "description": "Receiving & Inspection Logistics Supply Chain Dock 1 on South Perimeter Road."
+    }
+  ],
+  "gates": [
+    { "id": "G01", "name": "Main Gate 1 & Boom Barrier", "coordinates": [13.093553, 79.907792], "hasOfficer": true },
+    { "id": "G02", "name": "Northeast Gate & Hourly Patrol Post", "coordinates": [13.099093, 79.906944], "hasOfficer": true },
+    { "id": "G03", "name": "HEX LSC2 Dock Security Gate", "coordinates": [13.098682, 79.906216], "hasOfficer": true },
+    { "id": "G04", "name": "East Perimeter Mid Barrier", "coordinates": [13.095000, 79.906600], "hasOfficer": false },
+    { "id": "G05", "name": "Southwest Ingress Control Gate", "coordinates": [13.094890, 79.902520], "hasOfficer": true },
+    { "id": "G06", "name": "North Service Road Checkpoint", "coordinates": [13.099076, 79.905817], "hasOfficer": true }
+  ]
+}

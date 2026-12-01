@@ -1,0 +1,28 @@
+# Environment & Secrets (NEVER commit .env files)
+.env
+.env.*
+!.env.example
+
+# .NET Build Outputs
+**/bin/
+**/obj/
+**/TestResults/
+publish/
+*.user
+*.suo
+.vs/
+
+# Node / Angular Build Outputs
+client/node_modules/
+client/dist/
+client/.angular/
+node_modules/
+.vercel/
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db
+
+# Persistent local MongoDB data directory
+/data/

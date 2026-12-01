@@ -1,0 +1,178 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Subject } from 'rxjs';
+import { signal } from '@angular/core';
+import {
+  LiveTrackingStatus,
+  Road,
+  TrackingResetEvent,
+  VehiclePosition
+} from '../models/tracking.models';
+import { TrackingSignalrService } from './tracking-signalr.service';
+import { TrackingStateService } from './tracking-state.service';
+
+describe('TrackingStateService', () => {
+  let service: TrackingStateService;
+  let httpMock: HttpTestingController;
+
+  const roadsInit$ = new Subject<Road[]>();
+  const roadsUpdated$ = new Subject<Road[]>();
+  const liveStatus$ = new Subject<LiveTrackingStatus>();
+  const vehiclesInit$ = new Subject<VehiclePosition[]>();
+  const vehicleUpdate$ = new Subject<VehiclePosition>();
+  const trackingReset$ = new Subject<TrackingResetEvent>();
+
+  const mockSignalr = {
+    isConnected: signal(true),
+    connectedNow: true,
+    roadsInit$: roadsInit$.asObservable(),
+    roadsUpdated$: roadsUpdated$.asObservable(),
+    liveStatus$: liveStatus$.asObservable(),
+    vehiclesInit$: vehiclesInit$.asObservable(),
+    vehicleUpdate$: vehicleUpdate$.asObservable(),
+    trackingReset$: trackingReset$.asObservable(),
+    connect: jasmine.createSpy('connect').and.returnValue(Promise.resolve()),
+    setPollInterval: jasmine.createSpy('setPollInterval').and.returnValue(Promise.resolve(null)),
+    syncLiveNow: jasmine.createSpy('syncLiveNow').and.returnValue(Promise.resolve(null)),
+    sendObservation: jasmine.createSpy('sendObservation').and.returnValue(Promise.resolve(null))
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: TrackingSignalrService, useValue: mockSignalr },
+        TrackingStateService
+      ]
+    });
+
+    service = TestBed.inject(TrackingStateService);
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  async function flushInitialRequests(): Promise<void> {
+    for (let i = 0; i < 10; i++) {
+      const pending = httpMock.match(() => true);
+      if (pending.length === 0) {
+        await Promise.resolve();
+        const nextPending = httpMock.match(() => true);
+        if (nextPending.length === 0) break;
+        flushMatching(nextPending);
+      } else {
+        flushMatching(pending);
+      }
+      await Promise.resolve();
+    }
+  }
+
+  function flushMatching(reqs: ReturnType<HttpTestingController['match']>): void {
+    for (const req of reqs) {
+      if (req.request.url.endsWith('/api/roads')) req.flush([]);
+      else if (req.request.url.endsWith('/api/roads/landmarks')) req.flush({ facility: '', center: [0, 0], landmarks: [], gates: [] });
+      else if (req.request.url.endsWith('/api/live-tracking/vehicles')) req.flush([]);
+      else if (req.request.url.endsWith('/api/live-tracking/vehicle-catalog')) req.flush([]);
+      else if (req.request.url.includes('/api/live-tracking/fetch-logs')) req.flush({ database: 'mongodb', count: 0, logs: [] });
+      else req.flush({
+        state: 'STOPPED',
+        isConfigured: true,
+        isPolling: false,
+        provider: 'SkyNav GPS API v2',
+        targetHost: 'demo.skynavgps.com',
+        pollIntervalSeconds: 3,
+        totalPolls: 0,
+        successfulPolls: 0,
+        failedPolls: 0,
+        totalIngestedObservations: 0,
+        activeVehicleCount: 0,
+        activeVehicleIds: []
+      });
+    }
+  }
+
+  it('should update vehicle signals and deduplicate trajectories on SignalR vehicle:update', async () => {
+    service.initialize();
+    await flushInitialRequests();
+
+    vehicleUpdate$.next({
+      vehicleId: 'MH001',
+      latitude: 13.09375,
+      longitude: 79.90755,
+      rawLatitude: 13.0937,
+      rawLongitude: 79.90756,
+      roadId: 'R01',
+      roadName: 'Perimeter Road',
+      heading: 270,
+      speed: 4.5,
+      trackingStatus: 'LIVE',
+      confidenceScore: 0.94,
+      isSnapped: true,
+      timestamp: '2026-11-27T04:00:00.000Z',
+      roadPath: [[13.09375, 79.90755], [13.09375, 79.90755]]
+    });
+
+    expect(service.activeVehicle()?.vehicleId).toBe('MH001');
+    expect(service.activeTrajectory().length).toBe(1);
+    expect(service.activeRawTrajectory().length).toBe(1);
+
+    trackingReset$.next({ vehicleId: null });
+    expect(service.activeVehicle()).toBeNull();
+    expect(service.activeTrajectory().length).toBe(0);
+    expect(service.activeRawTrajectory().length).toBe(0);
+  });
+
+  it('should load noisy raw GPS and corrected road path when selecting a vehicle ID', async () => {
+    service.initialize();
+    await flushInitialRequests();
+
+    service.selectVehicle('869888060130539');
+    await Promise.resolve();
+
+    const pathReq = httpMock.expectOne(r => r.url.includes('/api/live-tracking/vehicle-path'));
+    expect(pathReq.request.url).toContain('vehicleId=869888060130539');
+    pathReq.flush({
+      vehicleId: '869888060130539',
+      database: 'mongodb',
+      totalLoggedObservations: 4,
+      rawPointCount: 2,
+      correctedStepCount: 2,
+      rawPoints: [
+        { latitude: 13.09370, longitude: 79.90756, timestamp: '2026-11-27T04:00:00.000Z' },
+        { latitude: 13.09380, longitude: 79.90739, timestamp: '2026-11-27T04:00:03.000Z' }
+      ],
+      correctedPath: [
+        [13.09375, 79.90755],
+        [13.09376, 79.90738]
+      ],
+      correctedPoints: [
+        {
+          latitude: 13.09375,
+          longitude: 79.90755,
+          rawLatitude: 13.09370,
+          rawLongitude: 79.90756,
+          roadId: 'R01',
+          roadName: 'Perimeter Road',
+          speed: 4.5,
+          trackingStatus: 'LIVE',
+          confidenceScore: 0.95,
+          isSnapped: true,
+          timestamp: '2026-11-27T04:00:00.000Z'
+        }
+      ]
+    });
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(service.selectedVehicleId()).toBe('869888060130539');
+    expect(service.databaseMode()).toBe('mongodb');
+    expect(service.activeRawTrajectory()).toEqual([[13.09370, 79.90756], [13.09380, 79.90739]]);
+    expect(service.activeTrajectory()).toEqual([[13.09375, 79.90755], [13.09376, 79.90738]]);
+    expect(service.focusVehicleTrigger()).toBe(1);
+  });
+});

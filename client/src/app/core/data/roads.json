@@ -1,0 +1,565 @@
+[
+  {
+    "id": "R01",
+    "roadId": "R01",
+    "name": "Perimeter Road",
+    "roadName": "Perimeter Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Clockwise Perimeter Road: East ➔ West ➔ North ➔ East",
+    "connectedRoads": [
+      "R02",
+      "R03",
+      "R04",
+      "R06",
+      "R09"
+    ],
+    "points": [
+      [
+        13.09375,
+        79.907552
+      ],
+      [
+        13.093761,
+        79.906844
+      ],
+      [
+        13.093708,
+        79.906157
+      ],
+      [
+        13.093698,
+        79.905492
+      ],
+      [
+        13.093719,
+        79.904827
+      ],
+      [
+        13.093719,
+        79.904194
+      ],
+      [
+        13.093719,
+        79.903496
+      ],
+      [
+        13.093719,
+        79.903185
+      ],
+      [
+        13.093729,
+        79.902917
+      ],
+      [
+        13.094283,
+        79.902702
+      ],
+      [
+        13.09489,
+        79.90252
+      ],
+      [
+        13.095692,
+        79.902141
+      ],
+      [
+        13.096508,
+        79.90169
+      ],
+      [
+        13.097407,
+        79.90124
+      ],
+      [
+        13.098076,
+        79.90124
+      ],
+      [
+        13.098055,
+        79.901562
+      ],
+      [
+        13.098411,
+        79.902313
+      ],
+      [
+        13.098913,
+        79.902527
+      ],
+      [
+        13.098934,
+        79.903171
+      ],
+      [
+        13.098997,
+        79.903879
+      ],
+      [
+        13.098976,
+        79.904566
+      ],
+      [
+        13.098976,
+        79.905274
+      ],
+      [
+        13.099038,
+        79.905939
+      ],
+      [
+        13.099017,
+        79.906519
+      ],
+      [
+        13.09908,
+        79.907162
+      ]
+    ]
+  },
+  {
+    "id": "R02",
+    "roadId": "R02",
+    "name": "East Internal Road",
+    "roadName": "East Internal Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Outbound Transit Spine: North ➔ South",
+    "connectedRoads": [
+      "R01",
+      "R07"
+    ],
+    "points": [
+      [
+        13.098994,
+        79.906905
+      ],
+      [
+        13.099063,
+        79.906518
+      ],
+      [
+        13.098865,
+        79.906552
+      ],
+      [
+        13.098269,
+        79.906561
+      ],
+      [
+        13.097788,
+        79.90654
+      ],
+      [
+        13.097181,
+        79.906583
+      ],
+      [
+        13.096784,
+        79.906626
+      ],
+      [
+        13.096386,
+        79.906626
+      ],
+      [
+        13.096195,
+        79.906595
+      ],
+      [
+        13.096147,
+        79.906554
+      ],
+      [
+        13.095863,
+        79.906583
+      ],
+      [
+        13.095299,
+        79.906561
+      ],
+      [
+        13.094922,
+        79.906583
+      ],
+      [
+        13.094504,
+        79.906626
+      ],
+      [
+        13.094169,
+        79.906647
+      ],
+      [
+        13.093751,
+        79.906626
+      ],
+      [
+        13.093709,
+        79.907012
+      ],
+      [
+        13.093751,
+        79.907334
+      ]
+    ],
+    "noTruckZone": {
+      "startCoords": [
+        13.098865,
+        79.906552
+      ],
+      "endCoords": [
+        13.096195,
+        79.906595
+      ],
+      "label": "NO TRUCK ZONE"
+    }
+  },
+  {
+    "id": "R03",
+    "roadId": "R03",
+    "name": "West Internal Connector",
+    "roadName": "West Internal Connector",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Southwest Feeder: South ➔ North",
+    "connectedRoads": [
+      "R01",
+      "R04"
+    ],
+    "points": [
+      [
+        13.094989,
+        79.90252
+      ],
+      [
+        13.095087,
+        79.902702
+      ],
+      [
+        13.095244,
+        79.90282
+      ],
+      [
+        13.095464,
+        79.902702
+      ],
+      [
+        13.095599,
+        79.902456
+      ],
+      [
+        13.095746,
+        79.902123
+      ]
+    ]
+  },
+  {
+    "id": "R04",
+    "roadId": "R04",
+    "name": "West North-South Internal Road",
+    "roadName": "West North-South Internal Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "West Logistics Spine: South ➔ North",
+    "connectedRoads": [
+      "R01",
+      "R03",
+      "R05"
+    ],
+    "points": [
+      [
+        13.095571,
+        79.902574
+      ],
+      [
+        13.095979,
+        79.902541
+      ],
+      [
+        13.096438,
+        79.90254
+      ],
+      [
+        13.0967,
+        79.902531
+      ],
+      [
+        13.097035,
+        79.902531
+      ],
+      [
+        13.097422,
+        79.90252
+      ],
+      [
+        13.097746,
+        79.90252
+      ],
+      [
+        13.098039,
+        79.902477
+      ],
+      [
+        13.098363,
+        79.902509
+      ],
+      [
+        13.098654,
+        79.902465
+      ]
+    ],
+    "noTruckZone": {
+      "startCoords": [
+        13.096438,
+        79.90254
+      ],
+      "endCoords": [
+        13.098654,
+        79.902465
+      ],
+      "label": "NO TRUCK ZONE"
+    }
+  },
+  {
+    "id": "R05",
+    "roadId": "R05",
+    "name": "Central Internal Road",
+    "roadName": "Central Internal Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Central Ingress & Bypass: West ➔ East ➔ South ➔ West",
+    "connectedRoads": [
+      "R04",
+      "R06",
+      "R07",
+      "R08"
+    ],
+    "points": [
+      [
+        13.096334,
+        79.902552
+      ],
+      [
+        13.096355,
+        79.902949
+      ],
+      [
+        13.096355,
+        79.903378
+      ],
+      [
+        13.096345,
+        79.903765
+      ],
+      [
+        13.096365,
+        79.904172
+      ],
+      [
+        13.096397,
+        79.904612
+      ],
+      [
+        13.096397,
+        79.904881
+      ],
+      [
+        13.096397,
+        79.905074
+      ],
+      [
+        13.096114,
+        79.905041
+      ],
+      [
+        13.095958,
+        79.905041
+      ],
+      [
+        13.095748,
+        79.905041
+      ],
+      [
+        13.095748,
+        79.904687
+      ],
+      [
+        13.095748,
+        79.904344
+      ],
+      [
+        13.095748,
+        79.904108
+      ]
+    ]
+  },
+  {
+    "id": "R06",
+    "roadId": "R06",
+    "name": "North Central Internal Road",
+    "roadName": "North Central Internal Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Central Alley Logistics Spine: North ➔ South",
+    "connectedRoads": [
+      "R01",
+      "R05"
+    ],
+    "points": [
+      [
+        13.098947,
+        79.90458
+      ],
+      [
+        13.098623,
+        79.904591
+      ],
+      [
+        13.09832,
+        79.904602
+      ],
+      [
+        13.098027,
+        79.904612
+      ],
+      [
+        13.097745,
+        79.904612
+      ],
+      [
+        13.097441,
+        79.904623
+      ],
+      [
+        13.097086,
+        79.904612
+      ],
+      [
+        13.096783,
+        79.904634
+      ],
+      [
+        13.096553,
+        79.904612
+      ],
+      [
+        13.096385,
+        79.904612
+      ]
+    ]
+  },
+  {
+    "id": "R07",
+    "roadId": "R07",
+    "name": "East Central Connector 1",
+    "roadName": "East Central Connector 1",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Tools to Fuel Yard Departure: West ➔ East",
+    "connectedRoads": [
+      "R02",
+      "R05",
+      "R08"
+    ],
+    "points": [
+      [
+        13.095718,
+        79.905041
+      ],
+      [
+        13.09576,
+        79.905363
+      ],
+      [
+        13.095791,
+        79.905728
+      ],
+      [
+        13.095781,
+        79.905986
+      ],
+      [
+        13.095802,
+        79.906136
+      ],
+      [
+        13.096126,
+        79.906125
+      ],
+      [
+        13.096147,
+        79.906554
+      ]
+    ]
+  },
+  {
+    "id": "R08",
+    "roadId": "R08",
+    "name": "East Central Connector 2",
+    "roadName": "East Central Connector 2",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "Upper Dock Access: West ➔ East",
+    "connectedRoads": [
+      "R05",
+      "R07"
+    ],
+    "points": [
+      [
+        13.096377,
+        79.905041
+      ],
+      [
+        13.096366,
+        79.90541
+      ],
+      [
+        13.096397,
+        79.905753
+      ],
+      [
+        13.096407,
+        79.906139
+      ],
+      [
+        13.096105,
+        79.906125
+      ]
+    ]
+  },
+  {
+    "id": "R09",
+    "roadId": "R09",
+    "name": "Testing Road",
+    "roadName": "Testing Road",
+    "directionality": "oneway",
+    "flowDirection": "ONEWAY_FORWARD",
+    "description": "West Testing & Transit Spur: South ➔ North (Upward Flow)",
+    "connectedRoads": [
+      "R01"
+    ],
+    "points": [
+      [
+        13.096508,
+        79.90169
+      ],
+      [
+        13.096804,
+        79.901608
+      ],
+      [
+        13.097233,
+        79.901608
+      ],
+      [
+        13.097651,
+        79.901587
+      ],
+      [
+        13.098055,
+        79.901562
+      ]
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "caterpillar-intelligent-tracker",
+  "version": "2.0.0",
+  "description": "Caterpillar Intelligent Material Handler Tracking System (Angular 19 + .NET 10 + MongoDB + SignalR + Leaflet + SkyNav Live GPS v2)",
+  "private": true,
+  "scripts": {
+    "install:client": "npm --prefix client install",
+    "db:start": "node scripts/ensure-mongodb.mjs",
+    "dev:server": "node scripts/ensure-mongodb.mjs && node scripts/run-dotnet.mjs run --project server/CaterpillarMHE.Api/CaterpillarMHE.Api.csproj",
+    "dev:client": "npm --prefix client start",
+    "build:server": "node scripts/run-dotnet.mjs build server/CaterpillarMHE.sln",
+    "build:client": "npm --prefix client run build",
+    "test": "node scripts/run-dotnet.mjs test server/CaterpillarMHE.sln",
+    "test:client": "npm --prefix client test -- --watch=false --browsers=ChromeHeadless",
+    "live:sync": "node scripts/ensure-mongodb.mjs && node scripts/run-dotnet.mjs run --project server/CaterpillarMHE.Api/CaterpillarMHE.Api.csproj -- --sync-live",
+    "test:tracking:reset": "node scripts/ensure-mongodb.mjs && node scripts/run-dotnet.mjs run --project server/CaterpillarMHE.Api/CaterpillarMHE.Api.csproj -- --reset-tracking"
+  }
+}

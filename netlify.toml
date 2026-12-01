@@ -1,0 +1,14 @@
+[build]
+  base = "client"
+  command = "npm ci && npm run build"
+  publish = "dist/caterpillar-mhe-client/browser"
+
+[[headers]]
+  for = "/runtime-config.js"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

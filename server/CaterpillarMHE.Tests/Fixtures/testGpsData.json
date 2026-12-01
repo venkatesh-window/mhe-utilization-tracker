@@ -1,0 +1,1676 @@
+[
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093696,
+    "longitude": 79.907568,
+    "timestamp": "2026-11-19T10:00:00.000Z",
+    "speed": 4.8,
+    "heading": 250,
+    "accuracy": 8.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09379,
+    "longitude": 79.907399,
+    "timestamp": "2026-11-19T10:00:02.000Z",
+    "speed": 5.2,
+    "heading": 271,
+    "accuracy": 5.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093703,
+    "longitude": 79.907345,
+    "timestamp": "2026-11-19T10:00:04.000Z",
+    "speed": 3.1,
+    "heading": 262,
+    "accuracy": 8.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093778,
+    "longitude": 79.907289,
+    "timestamp": "2026-11-19T10:00:06.000Z",
+    "speed": 4.2,
+    "heading": 274,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093791,
+    "longitude": 79.907155,
+    "timestamp": "2026-11-19T10:00:08.000Z",
+    "speed": 5.0,
+    "heading": 279,
+    "accuracy": 5.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093754,
+    "longitude": 79.907145,
+    "timestamp": "2026-11-19T10:00:10.000Z",
+    "speed": 5.1,
+    "heading": 281,
+    "accuracy": 8.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093813,
+    "longitude": 79.907002,
+    "timestamp": "2026-11-19T10:00:12.000Z",
+    "speed": 4.5,
+    "heading": 277,
+    "accuracy": 4.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093719,
+    "longitude": 79.906903,
+    "timestamp": "2026-11-19T10:00:14.000Z",
+    "speed": 4.0,
+    "heading": 273,
+    "accuracy": 6.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093597,
+    "longitude": 79.906887,
+    "timestamp": "2026-11-19T10:00:16.000Z",
+    "speed": 3.4,
+    "heading": 277,
+    "accuracy": 9.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093685,
+    "longitude": 79.906745,
+    "timestamp": "2026-11-19T10:00:18.000Z",
+    "speed": 3.0,
+    "heading": 266,
+    "accuracy": 4.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093681,
+    "longitude": 79.906646,
+    "timestamp": "2026-11-19T10:00:20.000Z",
+    "speed": 3.4,
+    "heading": 257,
+    "accuracy": 6.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093768,
+    "longitude": 79.906556,
+    "timestamp": "2026-11-19T10:00:22.000Z",
+    "speed": 4.1,
+    "heading": 258,
+    "accuracy": 7.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09369,
+    "longitude": 79.906551,
+    "timestamp": "2026-11-19T10:00:24.000Z",
+    "speed": 4.8,
+    "heading": 260,
+    "accuracy": 5.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093668,
+    "longitude": 79.906462,
+    "timestamp": "2026-11-19T10:00:26.000Z",
+    "speed": 5.2,
+    "heading": 264,
+    "accuracy": 5.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093708,
+    "longitude": 79.906358,
+    "timestamp": "2026-11-19T10:00:28.000Z",
+    "speed": 3.1,
+    "heading": 257,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093728,
+    "longitude": 79.906243,
+    "timestamp": "2026-11-19T10:00:30.000Z",
+    "speed": 4.4,
+    "heading": 266,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093672,
+    "longitude": 79.906168,
+    "timestamp": "2026-11-19T10:00:32.000Z",
+    "speed": 3.1,
+    "heading": 287,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093728,
+    "longitude": 79.90605,
+    "timestamp": "2026-11-19T10:00:34.000Z",
+    "speed": 3.2,
+    "heading": 264,
+    "accuracy": 4.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093674,
+    "longitude": 79.905975,
+    "timestamp": "2026-11-19T10:00:36.000Z",
+    "speed": 4.3,
+    "heading": 266,
+    "accuracy": 8.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093718,
+    "longitude": 79.905931,
+    "timestamp": "2026-11-19T10:00:38.000Z",
+    "speed": 3.8,
+    "heading": 267,
+    "accuracy": 7.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093671,
+    "longitude": 79.90581,
+    "timestamp": "2026-11-19T10:00:40.000Z",
+    "speed": 4.3,
+    "heading": 284,
+    "accuracy": 4.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093683,
+    "longitude": 79.905747,
+    "timestamp": "2026-11-19T10:00:42.000Z",
+    "speed": 4.7,
+    "heading": 264,
+    "accuracy": 8.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093695,
+    "longitude": 79.905659,
+    "timestamp": "2026-11-19T10:00:44.000Z",
+    "speed": 4.1,
+    "heading": 270,
+    "accuracy": 6.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093648,
+    "longitude": 79.905587,
+    "timestamp": "2026-11-19T10:00:46.000Z",
+    "speed": 4.6,
+    "heading": 263,
+    "accuracy": 6.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093644,
+    "longitude": 79.905455,
+    "timestamp": "2026-11-19T10:00:48.000Z",
+    "speed": 4.0,
+    "heading": 275,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093482,
+    "longitude": 79.905511,
+    "timestamp": "2026-11-19T10:00:50.000Z",
+    "speed": 3.6,
+    "heading": 272,
+    "accuracy": 6.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09368,
+    "longitude": 79.90533,
+    "timestamp": "2026-11-19T10:00:52.000Z",
+    "speed": 4.7,
+    "heading": 272,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093701,
+    "longitude": 79.905303,
+    "timestamp": "2026-11-19T10:00:54.000Z",
+    "speed": 3.3,
+    "heading": 277,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093748,
+    "longitude": 79.905163,
+    "timestamp": "2026-11-19T10:00:56.000Z",
+    "speed": 3.4,
+    "heading": 260,
+    "accuracy": 5.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093794,
+    "longitude": 79.905157,
+    "timestamp": "2026-11-19T10:00:58.000Z",
+    "speed": 3.6,
+    "heading": 283,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093722,
+    "longitude": 79.904923,
+    "timestamp": "2026-11-19T10:01:00.000Z",
+    "speed": 5.3,
+    "heading": 289,
+    "accuracy": 4.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09371,
+    "longitude": 79.904908,
+    "timestamp": "2026-11-19T10:01:02.000Z",
+    "speed": 3.6,
+    "heading": 262,
+    "accuracy": 8.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093722,
+    "longitude": 79.90478,
+    "timestamp": "2026-11-19T10:01:04.000Z",
+    "speed": 3.2,
+    "heading": 262,
+    "accuracy": 5.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09374,
+    "longitude": 79.904728,
+    "timestamp": "2026-11-19T10:01:06.000Z",
+    "speed": 5.3,
+    "heading": 271,
+    "accuracy": 5.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093719,
+    "longitude": 79.904638,
+    "timestamp": "2026-11-19T10:01:08.000Z",
+    "speed": 5.3,
+    "heading": 256,
+    "accuracy": 7.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093701,
+    "longitude": 79.90455,
+    "timestamp": "2026-11-19T10:01:10.000Z",
+    "speed": 4.3,
+    "heading": 267,
+    "accuracy": 5.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093695,
+    "longitude": 79.904471,
+    "timestamp": "2026-11-19T10:01:12.000Z",
+    "speed": 5.3,
+    "heading": 276,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093657,
+    "longitude": 79.904373,
+    "timestamp": "2026-11-19T10:01:14.000Z",
+    "speed": 3.3,
+    "heading": 285,
+    "accuracy": 5.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093743,
+    "longitude": 79.904217,
+    "timestamp": "2026-11-19T10:01:16.000Z",
+    "speed": 3.9,
+    "heading": 269,
+    "accuracy": 5.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093763,
+    "longitude": 79.904148,
+    "timestamp": "2026-11-19T10:01:18.000Z",
+    "speed": 4.8,
+    "heading": 260,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093734,
+    "longitude": 79.90409,
+    "timestamp": "2026-11-19T10:01:20.000Z",
+    "speed": 3.1,
+    "heading": 281,
+    "accuracy": 4.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093734,
+    "longitude": 79.904044,
+    "timestamp": "2026-11-19T10:01:22.000Z",
+    "speed": 4.4,
+    "heading": 280,
+    "accuracy": 5.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093859,
+    "longitude": 79.904133,
+    "timestamp": "2026-11-19T10:01:24.000Z",
+    "speed": 5.3,
+    "heading": 279,
+    "accuracy": 4.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093726,
+    "longitude": 79.903842,
+    "timestamp": "2026-11-19T10:01:26.000Z",
+    "speed": 3.9,
+    "heading": 276,
+    "accuracy": 6.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093699,
+    "longitude": 79.903746,
+    "timestamp": "2026-11-19T10:01:28.000Z",
+    "speed": 3.1,
+    "heading": 273,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093715,
+    "longitude": 79.903687,
+    "timestamp": "2026-11-19T10:01:30.000Z",
+    "speed": 3.2,
+    "heading": 247,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093667,
+    "longitude": 79.903634,
+    "timestamp": "2026-11-19T10:01:32.000Z",
+    "speed": 4.9,
+    "heading": 264,
+    "accuracy": 4.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093711,
+    "longitude": 79.903516,
+    "timestamp": "2026-11-19T10:01:34.000Z",
+    "speed": 5.0,
+    "heading": 281,
+    "accuracy": 6.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093691,
+    "longitude": 79.903407,
+    "timestamp": "2026-11-19T10:01:36.000Z",
+    "speed": 5.1,
+    "heading": 242,
+    "accuracy": 8.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093682,
+    "longitude": 79.903371,
+    "timestamp": "2026-11-19T10:01:38.000Z",
+    "speed": 5.5,
+    "heading": 258,
+    "accuracy": 7.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093712,
+    "longitude": 79.903299,
+    "timestamp": "2026-11-19T10:01:40.000Z",
+    "speed": 3.2,
+    "heading": 265,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093718,
+    "longitude": 79.903184,
+    "timestamp": "2026-11-19T10:01:42.000Z",
+    "speed": 4.6,
+    "heading": 288,
+    "accuracy": 6.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09367,
+    "longitude": 79.903056,
+    "timestamp": "2026-11-19T10:01:44.000Z",
+    "speed": 3.2,
+    "heading": 279,
+    "accuracy": 4.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093781,
+    "longitude": 79.90301,
+    "timestamp": "2026-11-19T10:01:46.000Z",
+    "speed": 3.1,
+    "heading": 269,
+    "accuracy": 5.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093943,
+    "longitude": 79.903015,
+    "timestamp": "2026-11-19T10:01:48.000Z",
+    "speed": 4.1,
+    "heading": 355,
+    "accuracy": 9.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093827,
+    "longitude": 79.902994,
+    "timestamp": "2026-11-19T10:01:50.000Z",
+    "speed": 4.9,
+    "heading": 330,
+    "accuracy": 9.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093885,
+    "longitude": 79.902894,
+    "timestamp": "2026-11-19T10:01:52.000Z",
+    "speed": 4.0,
+    "heading": 347,
+    "accuracy": 5.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.093932,
+    "longitude": 79.902742,
+    "timestamp": "2026-11-19T10:01:54.000Z",
+    "speed": 4.2,
+    "heading": 357,
+    "accuracy": 5.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094033,
+    "longitude": 79.902792,
+    "timestamp": "2026-11-19T10:01:56.000Z",
+    "speed": 3.3,
+    "heading": 335,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09425,
+    "longitude": 79.902948,
+    "timestamp": "2026-11-19T10:01:58.000Z",
+    "speed": 3.4,
+    "heading": 346,
+    "accuracy": 8.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094192,
+    "longitude": 79.902756,
+    "timestamp": "2026-11-19T10:02:00.000Z",
+    "speed": 4.1,
+    "heading": 329,
+    "accuracy": 8.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094318,
+    "longitude": 79.902701,
+    "timestamp": "2026-11-19T10:02:02.000Z",
+    "speed": 3.6,
+    "heading": 334,
+    "accuracy": 8.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094442,
+    "longitude": 79.902628,
+    "timestamp": "2026-11-19T10:02:04.000Z",
+    "speed": 3.9,
+    "heading": 328,
+    "accuracy": 5.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094466,
+    "longitude": 79.902607,
+    "timestamp": "2026-11-19T10:02:06.000Z",
+    "speed": 4.4,
+    "heading": 350,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094564,
+    "longitude": 79.902683,
+    "timestamp": "2026-11-19T10:02:08.000Z",
+    "speed": 3.3,
+    "heading": 345,
+    "accuracy": 5.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094621,
+    "longitude": 79.902613,
+    "timestamp": "2026-11-19T10:02:10.000Z",
+    "speed": 4.2,
+    "heading": 345,
+    "accuracy": 4.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094622,
+    "longitude": 79.902617,
+    "timestamp": "2026-11-19T10:02:12.000Z",
+    "speed": 5.3,
+    "heading": 3,
+    "accuracy": 8.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094707,
+    "longitude": 79.902587,
+    "timestamp": "2026-11-19T10:02:14.000Z",
+    "speed": 4.3,
+    "heading": 343,
+    "accuracy": 5.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094781,
+    "longitude": 79.902482,
+    "timestamp": "2026-11-19T10:02:16.000Z",
+    "speed": 3.0,
+    "heading": 352,
+    "accuracy": 7.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.094911,
+    "longitude": 79.90247,
+    "timestamp": "2026-11-19T10:02:18.000Z",
+    "speed": 5.2,
+    "heading": 344,
+    "accuracy": 6.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095036,
+    "longitude": 79.902571,
+    "timestamp": "2026-11-19T10:02:20.000Z",
+    "speed": 3.1,
+    "heading": 339,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095074,
+    "longitude": 79.902449,
+    "timestamp": "2026-11-19T10:02:22.000Z",
+    "speed": 3.3,
+    "heading": 319,
+    "accuracy": 5.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09508,
+    "longitude": 79.90244,
+    "timestamp": "2026-11-19T10:02:24.000Z",
+    "speed": 4.0,
+    "heading": 341,
+    "accuracy": 8.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095188,
+    "longitude": 79.902392,
+    "timestamp": "2026-11-19T10:02:26.000Z",
+    "speed": 3.2,
+    "heading": 336,
+    "accuracy": 7.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095309,
+    "longitude": 79.902364,
+    "timestamp": "2026-11-19T10:02:28.000Z",
+    "speed": 5.1,
+    "heading": 329,
+    "accuracy": 4.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095417,
+    "longitude": 79.902352,
+    "timestamp": "2026-11-19T10:02:30.000Z",
+    "speed": 4.6,
+    "heading": 333,
+    "accuracy": 4.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095318,
+    "longitude": 79.902432,
+    "timestamp": "2026-11-19T10:02:32.000Z",
+    "speed": 5.2,
+    "heading": 345,
+    "accuracy": 8.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095577,
+    "longitude": 79.902215,
+    "timestamp": "2026-11-19T10:02:34.000Z",
+    "speed": 4.2,
+    "heading": 344,
+    "accuracy": 6.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095601,
+    "longitude": 79.902222,
+    "timestamp": "2026-11-19T10:02:36.000Z",
+    "speed": 5.2,
+    "heading": 331,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095669,
+    "longitude": 79.902076,
+    "timestamp": "2026-11-19T10:02:38.000Z",
+    "speed": 3.3,
+    "heading": 322,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095831,
+    "longitude": 79.902065,
+    "timestamp": "2026-11-19T10:02:40.000Z",
+    "speed": 5.2,
+    "heading": 321,
+    "accuracy": 8.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095763,
+    "longitude": 79.902059,
+    "timestamp": "2026-11-19T10:02:42.000Z",
+    "speed": 4.0,
+    "heading": 316,
+    "accuracy": 9.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095884,
+    "longitude": 79.902025,
+    "timestamp": "2026-11-19T10:02:44.000Z",
+    "speed": 4.8,
+    "heading": 339,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.095959,
+    "longitude": 79.901966,
+    "timestamp": "2026-11-19T10:02:46.000Z",
+    "speed": 5.5,
+    "heading": 317,
+    "accuracy": 4.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096045,
+    "longitude": 79.901907,
+    "timestamp": "2026-11-19T10:02:48.000Z",
+    "speed": 4.9,
+    "heading": 332,
+    "accuracy": 6.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096066,
+    "longitude": 79.901939,
+    "timestamp": "2026-11-19T10:02:50.000Z",
+    "speed": 4.5,
+    "heading": 323,
+    "accuracy": 7.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096243,
+    "longitude": 79.901848,
+    "timestamp": "2026-11-19T10:02:52.000Z",
+    "speed": 4.8,
+    "heading": 343,
+    "accuracy": 6.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09626,
+    "longitude": 79.901815,
+    "timestamp": "2026-11-19T10:02:54.000Z",
+    "speed": 3.3,
+    "heading": 340,
+    "accuracy": 6.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096348,
+    "longitude": 79.901768,
+    "timestamp": "2026-11-19T10:02:56.000Z",
+    "speed": 3.2,
+    "heading": 318,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096442,
+    "longitude": 79.901766,
+    "timestamp": "2026-11-19T10:02:58.000Z",
+    "speed": 4.6,
+    "heading": 336,
+    "accuracy": 8.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096446,
+    "longitude": 79.901771,
+    "timestamp": "2026-11-19T10:03:00.000Z",
+    "speed": 3.3,
+    "heading": 320,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096625,
+    "longitude": 79.901748,
+    "timestamp": "2026-11-19T10:03:02.000Z",
+    "speed": 3.3,
+    "heading": 334,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096635,
+    "longitude": 79.901633,
+    "timestamp": "2026-11-19T10:03:04.000Z",
+    "speed": 5.3,
+    "heading": 341,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096695,
+    "longitude": 79.901699,
+    "timestamp": "2026-11-19T10:03:06.000Z",
+    "speed": 4.9,
+    "heading": 355,
+    "accuracy": 5.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096859,
+    "longitude": 79.901505,
+    "timestamp": "2026-11-19T10:03:08.000Z",
+    "speed": 3.3,
+    "heading": 316,
+    "accuracy": 4.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096916,
+    "longitude": 79.901478,
+    "timestamp": "2026-11-19T10:03:10.000Z",
+    "speed": 4.1,
+    "heading": 328,
+    "accuracy": 6.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096967,
+    "longitude": 79.901433,
+    "timestamp": "2026-11-19T10:03:12.000Z",
+    "speed": 3.6,
+    "heading": 322,
+    "accuracy": 7.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.096991,
+    "longitude": 79.901396,
+    "timestamp": "2026-11-19T10:03:14.000Z",
+    "speed": 3.7,
+    "heading": 326,
+    "accuracy": 7.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097121,
+    "longitude": 79.901374,
+    "timestamp": "2026-11-19T10:03:16.000Z",
+    "speed": 3.7,
+    "heading": 338,
+    "accuracy": 4.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097222,
+    "longitude": 79.901344,
+    "timestamp": "2026-11-19T10:03:18.000Z",
+    "speed": 3.8,
+    "heading": 337,
+    "accuracy": 5.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09717,
+    "longitude": 79.901356,
+    "timestamp": "2026-11-19T10:03:20.000Z",
+    "speed": 3.2,
+    "heading": 343,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097335,
+    "longitude": 79.901281,
+    "timestamp": "2026-11-19T10:03:22.000Z",
+    "speed": 5.0,
+    "heading": 329,
+    "accuracy": 6.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097382,
+    "longitude": 79.901237,
+    "timestamp": "2026-11-19T10:03:24.000Z",
+    "speed": 3.7,
+    "heading": 2,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097445,
+    "longitude": 79.90124,
+    "timestamp": "2026-11-19T10:03:26.000Z",
+    "speed": 4.6,
+    "heading": 10,
+    "accuracy": 9.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097597,
+    "longitude": 79.90123,
+    "timestamp": "2026-11-19T10:03:28.000Z",
+    "speed": 4.1,
+    "heading": 18,
+    "accuracy": 6.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097682,
+    "longitude": 79.901294,
+    "timestamp": "2026-11-19T10:03:30.000Z",
+    "speed": 3.0,
+    "heading": 15,
+    "accuracy": 4.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097669,
+    "longitude": 79.901207,
+    "timestamp": "2026-11-19T10:03:32.000Z",
+    "speed": 5.3,
+    "heading": 354,
+    "accuracy": 5.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097818,
+    "longitude": 79.901213,
+    "timestamp": "2026-11-19T10:03:34.000Z",
+    "speed": 4.8,
+    "heading": 3,
+    "accuracy": 4.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097915,
+    "longitude": 79.901244,
+    "timestamp": "2026-11-19T10:03:36.000Z",
+    "speed": 3.0,
+    "heading": 7,
+    "accuracy": 7.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098174,
+    "longitude": 79.901147,
+    "timestamp": "2026-11-19T10:03:38.000Z",
+    "speed": 3.0,
+    "heading": 43,
+    "accuracy": 10.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.097927,
+    "longitude": 79.901469,
+    "timestamp": "2026-11-19T10:03:40.000Z",
+    "speed": 4.3,
+    "heading": 115,
+    "accuracy": 11.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098046,
+    "longitude": 79.901389,
+    "timestamp": "2026-11-19T10:03:42.000Z",
+    "speed": 4.1,
+    "heading": 91,
+    "accuracy": 6.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098138,
+    "longitude": 79.901399,
+    "timestamp": "2026-11-19T10:03:44.000Z",
+    "speed": 3.6,
+    "heading": 98,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098067,
+    "longitude": 79.9015,
+    "timestamp": "2026-11-19T10:03:46.000Z",
+    "speed": 3.8,
+    "heading": 98,
+    "accuracy": 8.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098054,
+    "longitude": 79.901526,
+    "timestamp": "2026-11-19T10:03:48.000Z",
+    "speed": 3.4,
+    "heading": 52,
+    "accuracy": 8.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098069,
+    "longitude": 79.901618,
+    "timestamp": "2026-11-19T10:03:50.000Z",
+    "speed": 3.3,
+    "heading": 70,
+    "accuracy": 7.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098077,
+    "longitude": 79.901717,
+    "timestamp": "2026-11-19T10:03:52.000Z",
+    "speed": 3.6,
+    "heading": 58,
+    "accuracy": 5.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098146,
+    "longitude": 79.901816,
+    "timestamp": "2026-11-19T10:03:54.000Z",
+    "speed": 4.1,
+    "heading": 69,
+    "accuracy": 5.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098225,
+    "longitude": 79.901809,
+    "timestamp": "2026-11-19T10:03:56.000Z",
+    "speed": 3.3,
+    "heading": 60,
+    "accuracy": 7.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098226,
+    "longitude": 79.901949,
+    "timestamp": "2026-11-19T10:03:58.000Z",
+    "speed": 3.7,
+    "heading": 67,
+    "accuracy": 5.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098194,
+    "longitude": 79.901963,
+    "timestamp": "2026-11-19T10:04:00.000Z",
+    "speed": 5.2,
+    "heading": 72,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098222,
+    "longitude": 79.902065,
+    "timestamp": "2026-11-19T10:04:02.000Z",
+    "speed": 3.1,
+    "heading": 54,
+    "accuracy": 7.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098325,
+    "longitude": 79.902215,
+    "timestamp": "2026-11-19T10:04:04.000Z",
+    "speed": 4.5,
+    "heading": 68,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098488,
+    "longitude": 79.902305,
+    "timestamp": "2026-11-19T10:04:06.000Z",
+    "speed": 4.3,
+    "heading": 66,
+    "accuracy": 5.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098361,
+    "longitude": 79.902309,
+    "timestamp": "2026-11-19T10:04:08.000Z",
+    "speed": 4.8,
+    "heading": 38,
+    "accuracy": 9.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098475,
+    "longitude": 79.902424,
+    "timestamp": "2026-11-19T10:04:10.000Z",
+    "speed": 5.1,
+    "heading": 9,
+    "accuracy": 9.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098593,
+    "longitude": 79.902365,
+    "timestamp": "2026-11-19T10:04:12.000Z",
+    "speed": 4.2,
+    "heading": 20,
+    "accuracy": 4.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098489,
+    "longitude": 79.902519,
+    "timestamp": "2026-11-19T10:04:14.000Z",
+    "speed": 4.7,
+    "heading": 22,
+    "accuracy": 7.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098782,
+    "longitude": 79.902454,
+    "timestamp": "2026-11-19T10:04:16.000Z",
+    "speed": 3.1,
+    "heading": 40,
+    "accuracy": 8.9
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098732,
+    "longitude": 79.902411,
+    "timestamp": "2026-11-19T10:04:18.000Z",
+    "speed": 5.0,
+    "heading": 44,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098869,
+    "longitude": 79.902626,
+    "timestamp": "2026-11-19T10:04:20.000Z",
+    "speed": 5.2,
+    "heading": 35,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098949,
+    "longitude": 79.902435,
+    "timestamp": "2026-11-19T10:04:22.000Z",
+    "speed": 4.9,
+    "heading": 69,
+    "accuracy": 10.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098841,
+    "longitude": 79.902639,
+    "timestamp": "2026-11-19T10:04:24.000Z",
+    "speed": 3.3,
+    "heading": 90,
+    "accuracy": 13.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098897,
+    "longitude": 79.902711,
+    "timestamp": "2026-11-19T10:04:26.000Z",
+    "speed": 4.1,
+    "heading": 80,
+    "accuracy": 6.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098944,
+    "longitude": 79.902782,
+    "timestamp": "2026-11-19T10:04:28.000Z",
+    "speed": 3.2,
+    "heading": 96,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098911,
+    "longitude": 79.90288,
+    "timestamp": "2026-11-19T10:04:30.000Z",
+    "speed": 3.3,
+    "heading": 85,
+    "accuracy": 5.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098906,
+    "longitude": 79.903011,
+    "timestamp": "2026-11-19T10:04:32.000Z",
+    "speed": 4.0,
+    "heading": 77,
+    "accuracy": 4.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098956,
+    "longitude": 79.903094,
+    "timestamp": "2026-11-19T10:04:34.000Z",
+    "speed": 3.4,
+    "heading": 98,
+    "accuracy": 4.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098943,
+    "longitude": 79.903208,
+    "timestamp": "2026-11-19T10:04:36.000Z",
+    "speed": 4.3,
+    "heading": 92,
+    "accuracy": 8.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099011,
+    "longitude": 79.903332,
+    "timestamp": "2026-11-19T10:04:38.000Z",
+    "speed": 3.3,
+    "heading": 81,
+    "accuracy": 5.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098996,
+    "longitude": 79.903355,
+    "timestamp": "2026-11-19T10:04:40.000Z",
+    "speed": 4.2,
+    "heading": 79,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099015,
+    "longitude": 79.903436,
+    "timestamp": "2026-11-19T10:04:42.000Z",
+    "speed": 3.3,
+    "heading": 96,
+    "accuracy": 6.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098949,
+    "longitude": 79.903565,
+    "timestamp": "2026-11-19T10:04:44.000Z",
+    "speed": 3.2,
+    "heading": 76,
+    "accuracy": 4.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099046,
+    "longitude": 79.903602,
+    "timestamp": "2026-11-19T10:04:46.000Z",
+    "speed": 3.0,
+    "heading": 84,
+    "accuracy": 7.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098941,
+    "longitude": 79.903535,
+    "timestamp": "2026-11-19T10:04:48.000Z",
+    "speed": 3.4,
+    "heading": 79,
+    "accuracy": 7.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098956,
+    "longitude": 79.9038,
+    "timestamp": "2026-11-19T10:04:50.000Z",
+    "speed": 5.0,
+    "heading": 108,
+    "accuracy": 8.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099033,
+    "longitude": 79.903917,
+    "timestamp": "2026-11-19T10:04:52.000Z",
+    "speed": 4.0,
+    "heading": 79,
+    "accuracy": 6.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098957,
+    "longitude": 79.903906,
+    "timestamp": "2026-11-19T10:04:54.000Z",
+    "speed": 3.9,
+    "heading": 98,
+    "accuracy": 7.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099021,
+    "longitude": 79.904065,
+    "timestamp": "2026-11-19T10:04:56.000Z",
+    "speed": 3.4,
+    "heading": 96,
+    "accuracy": 6.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098976,
+    "longitude": 79.904173,
+    "timestamp": "2026-11-19T10:04:58.000Z",
+    "speed": 4.6,
+    "heading": 110,
+    "accuracy": 4.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098953,
+    "longitude": 79.904194,
+    "timestamp": "2026-11-19T10:05:00.000Z",
+    "speed": 3.0,
+    "heading": 91,
+    "accuracy": 5.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098945,
+    "longitude": 79.904306,
+    "timestamp": "2026-11-19T10:05:02.000Z",
+    "speed": 5.4,
+    "heading": 75,
+    "accuracy": 6.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099036,
+    "longitude": 79.904413,
+    "timestamp": "2026-11-19T10:05:04.000Z",
+    "speed": 3.6,
+    "heading": 85,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098975,
+    "longitude": 79.904466,
+    "timestamp": "2026-11-19T10:05:06.000Z",
+    "speed": 3.1,
+    "heading": 86,
+    "accuracy": 4.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098935,
+    "longitude": 79.904584,
+    "timestamp": "2026-11-19T10:05:08.000Z",
+    "speed": 5.2,
+    "heading": 76,
+    "accuracy": 4.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099022,
+    "longitude": 79.904698,
+    "timestamp": "2026-11-19T10:05:10.000Z",
+    "speed": 5.3,
+    "heading": 80,
+    "accuracy": 7.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098972,
+    "longitude": 79.904786,
+    "timestamp": "2026-11-19T10:05:12.000Z",
+    "speed": 3.3,
+    "heading": 93,
+    "accuracy": 5.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098916,
+    "longitude": 79.904865,
+    "timestamp": "2026-11-19T10:05:14.000Z",
+    "speed": 5.2,
+    "heading": 83,
+    "accuracy": 4.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098937,
+    "longitude": 79.904894,
+    "timestamp": "2026-11-19T10:05:16.000Z",
+    "speed": 5.4,
+    "heading": 75,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098984,
+    "longitude": 79.905018,
+    "timestamp": "2026-11-19T10:05:18.000Z",
+    "speed": 3.8,
+    "heading": 88,
+    "accuracy": 6.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099022,
+    "longitude": 79.905094,
+    "timestamp": "2026-11-19T10:05:20.000Z",
+    "speed": 4.0,
+    "heading": 97,
+    "accuracy": 8.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.09914,
+    "longitude": 79.905047,
+    "timestamp": "2026-11-19T10:05:22.000Z",
+    "speed": 4.9,
+    "heading": 70,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099044,
+    "longitude": 79.90525,
+    "timestamp": "2026-11-19T10:05:24.000Z",
+    "speed": 4.8,
+    "heading": 101,
+    "accuracy": 7.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098984,
+    "longitude": 79.905369,
+    "timestamp": "2026-11-19T10:05:26.000Z",
+    "speed": 4.3,
+    "heading": 100,
+    "accuracy": 9.2
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099042,
+    "longitude": 79.90552,
+    "timestamp": "2026-11-19T10:05:28.000Z",
+    "speed": 4.7,
+    "heading": 78,
+    "accuracy": 7.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098973,
+    "longitude": 79.905563,
+    "timestamp": "2026-11-19T10:05:30.000Z",
+    "speed": 5.5,
+    "heading": 73,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099002,
+    "longitude": 79.905609,
+    "timestamp": "2026-11-19T10:05:32.000Z",
+    "speed": 4.6,
+    "heading": 58,
+    "accuracy": 6.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099026,
+    "longitude": 79.9057,
+    "timestamp": "2026-11-19T10:05:34.000Z",
+    "speed": 3.1,
+    "heading": 82,
+    "accuracy": 7.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099055,
+    "longitude": 79.905805,
+    "timestamp": "2026-11-19T10:05:36.000Z",
+    "speed": 4.9,
+    "heading": 81,
+    "accuracy": 8.6
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098989,
+    "longitude": 79.905865,
+    "timestamp": "2026-11-19T10:05:38.000Z",
+    "speed": 4.6,
+    "heading": 98,
+    "accuracy": 5.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098932,
+    "longitude": 79.905948,
+    "timestamp": "2026-11-19T10:05:40.000Z",
+    "speed": 5.0,
+    "heading": 91,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099024,
+    "longitude": 79.906041,
+    "timestamp": "2026-11-19T10:05:42.000Z",
+    "speed": 4.7,
+    "heading": 101,
+    "accuracy": 5.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099003,
+    "longitude": 79.906148,
+    "timestamp": "2026-11-19T10:05:44.000Z",
+    "speed": 4.2,
+    "heading": 76,
+    "accuracy": 4.3
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099057,
+    "longitude": 79.906228,
+    "timestamp": "2026-11-19T10:05:46.000Z",
+    "speed": 3.3,
+    "heading": 89,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099082,
+    "longitude": 79.906312,
+    "timestamp": "2026-11-19T10:05:48.000Z",
+    "speed": 4.7,
+    "heading": 111,
+    "accuracy": 7.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099005,
+    "longitude": 79.906328,
+    "timestamp": "2026-11-19T10:05:50.000Z",
+    "speed": 4.4,
+    "heading": 114,
+    "accuracy": 4.8
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099022,
+    "longitude": 79.906396,
+    "timestamp": "2026-11-19T10:05:52.000Z",
+    "speed": 4.9,
+    "heading": 87,
+    "accuracy": 6.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098998,
+    "longitude": 79.90643,
+    "timestamp": "2026-11-19T10:05:54.000Z",
+    "speed": 4.0,
+    "heading": 100,
+    "accuracy": 8.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099159,
+    "longitude": 79.90644,
+    "timestamp": "2026-11-19T10:05:56.000Z",
+    "speed": 3.9,
+    "heading": 85,
+    "accuracy": 9.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099023,
+    "longitude": 79.906675,
+    "timestamp": "2026-11-19T10:05:58.000Z",
+    "speed": 5.0,
+    "heading": 70,
+    "accuracy": 6.0
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098997,
+    "longitude": 79.906796,
+    "timestamp": "2026-11-19T10:06:00.000Z",
+    "speed": 5.2,
+    "heading": 69,
+    "accuracy": 7.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099062,
+    "longitude": 79.906872,
+    "timestamp": "2026-11-19T10:06:02.000Z",
+    "speed": 5.5,
+    "heading": 83,
+    "accuracy": 8.7
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.098992,
+    "longitude": 79.90695,
+    "timestamp": "2026-11-19T10:06:04.000Z",
+    "speed": 4.0,
+    "heading": 100,
+    "accuracy": 7.4
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099062,
+    "longitude": 79.907053,
+    "timestamp": "2026-11-19T10:06:06.000Z",
+    "speed": 4.2,
+    "heading": 80,
+    "accuracy": 4.1
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099074,
+    "longitude": 79.907065,
+    "timestamp": "2026-11-19T10:06:08.000Z",
+    "speed": 5.4,
+    "heading": 100,
+    "accuracy": 6.5
+  },
+  {
+    "vehicleId": "MH001",
+    "latitude": 13.099022,
+    "longitude": 79.907182,
+    "timestamp": "2026-11-19T10:06:10.000Z",
+    "speed": 4.2,
+    "heading": 75,
+    "accuracy": 6.6
+  }
+]

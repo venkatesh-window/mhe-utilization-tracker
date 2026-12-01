@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-slate-850: #161f30;
+  --color-slate-750: #293548;
+}
+
+/* Custom Leaflet Map & Caterpillar Industrial Styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0d1117;
+  color: #e6edf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Facility Map Container */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: #11141a !important;
+}
+
+/* Dark mode map tile styling filter */
+.dark-tiles .leaflet-tile-pane {
+  filter: brightness(0.65) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+/* 100% Offline Air-Gapped Blueprint Canvas (Zero Network Requests) */
+.blueprint-tiles .leaflet-container {
+  background-color: #0b1120 !important;
+  background-image:
+    linear-gradient(rgba(51, 65, 85, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 65, 85, 0.25) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+}
+
+/* Material Handler Vehicle Custom HTML Marker */
+.vehicle-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.vehicle-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.vehicle-core-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  background-color: #3b82f6;
+  border: 3px solid #0f172a;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.9), inset 0 0 4px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.vehicle-heading-arrow {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #ffffff;
+  margin-top: -3px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2.2s ease-in-out infinite;
+}
+
+/* Road Tooltip Styling */
+.road-tooltip {
+  background-color: rgba(17, 20, 26, 0.95) !important;
+  border: 1px solid #30363d !important;
+  color: #f0f6fc !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.road-tooltip::before {
+  border-top-color: rgba(17, 20, 26, 0.95) !important;
+}
+
+/* Touch Marker & Popup Styles */
+.touch-marker-icon,
+.facility-landmark-icon,
+.barrier-gate-icon,
+.road-direction-arrow-icon,
+.no-truck-zone-text-icon,
+.destination-marker-icon,
+.intermediate-stop-marker-icon,
+.route-origin-beacon-icon {
+  background: transparent;
+  border: none;
+}
+
+.touch-popup .leaflet-popup-content-wrapper,
+.vehicle-popup .leaflet-popup-content-wrapper,
+.road-popup .leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6) !important;
+  padding: 2px !important;
+}
+
+.touch-popup .leaflet-popup-tip,
+.vehicle-popup .leaflet-popup-tip,
+.road-popup .leaflet-popup-tip {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+.touch-popup .leaflet-popup-close-button,
+.vehicle-popup .leaflet-popup-close-button,
+.road-popup .leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 6px !important;
+}
+
+.touch-popup .leaflet-popup-close-button:hover,
+.vehicle-popup .leaflet-popup-close-button:hover,
+.road-popup .leaflet-popup-close-button:hover {
+  color: #f8fafc !important;
+}
+
+.touch-popup .leaflet-popup-content,
+.vehicle-popup .leaflet-popup-content,
+.road-popup .leaflet-popup-content {
+  margin: 8px 12px !important;
+  line-height: 1.4 !important;
+}
+
+/* Scrollbar helper */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
