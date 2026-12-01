@@ -12,17 +12,20 @@ public sealed class HmmMapMatcher
     public double DefaultSigma { get; }
     public double MaxVehicleSpeed { get; }
     public double UnconnectedPenalty { get; }
+    public bool AllowReverseFallback { get; }
 
     public HmmMapMatcher(
         double beta = 6.0,
         double defaultSigma = 4.0,
         double maxVehicleSpeed = 10.0,
-        double unconnectedPenalty = 80.0)
+        double unconnectedPenalty = 80.0,
+        bool allowReverseFallback = false)
     {
         Beta = beta;
         DefaultSigma = defaultSigma;
         MaxVehicleSpeed = maxVehicleSpeed;
         UnconnectedPenalty = unconnectedPenalty;
+        AllowReverseFallback = allowReverseFallback;
     }
 
     public double ComputeEmissionLogProb(RoadCandidate candidate, KalmanFilteredState filteredState)
@@ -56,13 +59,25 @@ public sealed class HmmMapMatcher
             new MetricPoint(currState.X, currState.Y));
 
         double dNet = roadGraph.GetNetworkDistance(prevCandidate, currCandidate);
+        double fallbackPenalty = 0.0;
+
+        if (AllowReverseFallback && (!double.IsFinite(dNet) || dNet > Math.Max(150.0, dEuclid * 3.5)))
+        {
+            double dPhys = roadGraph.GetPhysicalNetworkDistance(prevCandidate, currCandidate);
+            if (double.IsFinite(dPhys))
+            {
+                dNet = dPhys;
+                fallbackPenalty = 3.5;
+            }
+        }
+
         if (!double.IsFinite(dNet))
         {
             return -UnconnectedPenalty;
         }
 
         double delta = Math.Abs(dNet - dEuclid);
-        double logProb = -Math.Log(Beta) - (delta / Beta);
+        double logProb = -Math.Log(Beta) - (delta / Beta) - fallbackPenalty;
 
         if (dt > 0.05)
         {

@@ -114,14 +114,31 @@ public static class RoadGeometry
         return new RoadValidationResult(errors.Count == 0, errors, warnings);
     }
 
-    public static bool SegmentsIntersect(MetricPoint p1, MetricPoint p2, MetricPoint p3, MetricPoint p4)
-    {
-        static bool Ccw(MetricPoint a, MetricPoint b, MetricPoint c) =>
-            (c.Y - a.Y) * (b.X - a.X) > (b.Y - a.Y) * (c.X - a.X);
+    public static bool SegmentsIntersect(MetricPoint p1, MetricPoint p2, MetricPoint p3, MetricPoint p4) =>
+        TryGetSegmentIntersection(p1, p2, p3, p4).HasValue;
 
-        bool cond1 = Ccw(p1, p3, p4) != Ccw(p2, p3, p4);
-        bool cond2 = Ccw(p1, p2, p3) != Ccw(p1, p2, p4);
-        return cond1 && cond2;
+    public static MetricPoint? TryGetSegmentIntersection(MetricPoint p1, MetricPoint p2, MetricPoint p3, MetricPoint p4)
+    {
+        double s1x = p2.X - p1.X;
+        double s1y = p2.Y - p1.Y;
+        double s2x = p4.X - p3.X;
+        double s2y = p4.Y - p3.Y;
+
+        double denom = -s2x * s1y + s1x * s2y;
+        if (Math.Abs(denom) < 1e-9)
+        {
+            return null;
+        }
+
+        double s = (-s1y * (p1.X - p3.X) + s1x * (p1.Y - p3.Y)) / denom;
+        double t = (s2x * (p1.Y - p3.Y) - s2y * (p1.X - p3.X)) / denom;
+
+        if (s >= 0.0 && s <= 1.0 && t >= 0.0 && t <= 1.0)
+        {
+            return new MetricPoint(p1.X + t * s1x, p1.Y + t * s1y);
+        }
+
+        return null;
     }
 
     public static SegmentProjection ProjectPointToSegment(MetricPoint point, MetricPoint segStart, MetricPoint segEnd)

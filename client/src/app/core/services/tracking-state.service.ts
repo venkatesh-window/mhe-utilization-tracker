@@ -292,7 +292,7 @@ export class TrackingStateService {
 
       const corrCoords: LatLngTuple[] = Array.isArray(res.correctedPath) && res.correctedPath.length > 0
         ? res.correctedPath.filter(pt => Array.isArray(pt) && pt.length >= 2).map(pt => [pt[0], pt[1]] as LatLngTuple)
-        : (res.correctedPoints ?? []).map(pt => [pt.latitude, pt.longitude] as LatLngTuple);
+        : (res.correctedPoints ?? []).filter(pt => pt.isSnapped).map(pt => [pt.latitude, pt.longitude] as LatLngTuple);
 
       this.trajectories.update(prev => ({
         ...prev,
@@ -372,7 +372,7 @@ export class TrackingStateService {
       this.selectedVehicleId.set(vehicleId);
     }
 
-    if (typeof latitude === 'number' && typeof longitude === 'number') {
+    if (data.isSnapped && typeof latitude === 'number' && typeof longitude === 'number') {
       this.trajectories.update(prev => {
         const list = prev[vehicleId] ? [...prev[vehicleId]] : [];
         if (Array.isArray(roadPath) && roadPath.length > 0) {

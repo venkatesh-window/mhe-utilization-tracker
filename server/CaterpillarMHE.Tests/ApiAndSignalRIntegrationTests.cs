@@ -294,4 +294,44 @@ public sealed class ApiAndSignalRIntegrationTests : IClassFixture<ApiAndSignalRI
         var resetEvt = await resetTcs.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Null(resetEvt.VehicleId);
     }
+
+    [Fact]
+    public async Task VehicleTrackingPipeline_SparseReverseNwLoopAndOffRoadPrefix_StaysStrictlyOnRoadCenterlines()
+    {
+        using var client = _factory.CreateClient();
+        await client.PostAsync("/api/live-tracking/reset", null);
+
+        // Live SkyNav sequence with an off-road parking prefix + sparse 25-36s reverse corner traversal
+        var testPings = new[]
+        {
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.095057, Longitude = 79.907573, Accuracy = 3.5, Timestamp = "2026-12-01T04:20:47.000Z" }, // >100m off-road
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.098911, Longitude = 79.905239, Accuracy = 3.5, Timestamp = "2026-12-01T04:44:54.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.098874, Longitude = 79.904100, Accuracy = 3.5, Timestamp = "2026-12-01T04:45:19.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.098887, Longitude = 79.903111, Accuracy = 3.5, Timestamp = "2026-12-01T04:45:54.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.098846, Longitude = 79.902609, Accuracy = 3.5, Timestamp = "2026-12-01T04:46:19.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.098277, Longitude = 79.901990, Accuracy = 3.5, Timestamp = "2026-12-01T04:46:55.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.097631, Longitude = 79.901628, Accuracy = 3.5, Timestamp = "2026-12-01T04:47:19.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.096210, Longitude = 79.901833, Accuracy = 3.5, Timestamp = "2026-12-01T04:47:54.000Z" },
+            new ObservationRequestDto { VehicleId = "MH_NW", Latitude = 13.094919, Longitude = 79.902542, Accuracy = 3.5, Timestamp = "2026-12-01T04:48:15.000Z" }
+        };
+
+        foreach (var ping in testPings)
+        {
+            var resp = await client.PostAsJsonAsync("/api/tracking/observation", ping);
+            Assert.Equal(HttpStatusCode.Created, resp.StatusCode);
+        }
+
+        var pathRes = await client.GetFromJsonAsync<VehiclePathResponseDto>("/api/live-tracking/vehicle-path?vehicleId=MH_NW&limit=100");
+        Assert.NotNull(pathRes);
+        Assert.Equal(testPings.Length, pathRes!.RawPoints.Count);
+
+        // Off-road prefix must not enter correctedPath, and every on-road corner turn must be snapped
+        Assert.DoesNotContain(pathRes.CorrectedPath, p => p[1] > 79.9074);
+        Assert.False(pathRes.CorrectedPoints[0].IsSnapped);
+        Assert.All(pathRes.CorrectedPoints.Skip(1), pt => Assert.True(pt.IsSnapped, $"Point at {pt.Timestamp} should be snapped"));
+
+        // Reconstructed blue line must bend through NW corner & R09 junction rather than cutting diagonally
+        Assert.Contains(pathRes.CorrectedPath, p => Math.Abs(p[0] - 13.098411) < 1e-4 && Math.Abs(p[1] - 79.902313) < 1e-4);
+        Assert.Contains(pathRes.CorrectedPath, p => Math.Abs(p[0] - 13.098055) < 1e-4 && Math.Abs(p[1] - 79.901562) < 1e-4);
+    }
 }

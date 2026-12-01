@@ -138,6 +138,67 @@ public sealed class AlgorithmUnitTests
         };
         var reverseSameRoad = graph.GetInterpolatedRoadPath(seg1, seg0, sanitizeDetours: true);
         Assert.True(reverseSameRoad.Count <= 3);
+
+        // 3. Reverse traverse across NW R01 -> R09 -> R01 must follow road bend & R09 instead of diagonal off-road chord
+        var nwTop = new SnappedPosition
+        {
+            RoadId = "R01", SegmentId = "R01_seg_17",
+            Latitude = 13.098916, Longitude = 79.902609, IsSnapped = true
+        };
+        var r09Mid = new SnappedPosition
+        {
+            RoadId = "R09", SegmentId = "R09_seg_2",
+            Latitude = 13.097651, Longitude = 79.901587, IsSnapped = true
+        };
+        var r01West = new SnappedPosition
+        {
+            RoadId = "R01", SegmentId = "R01_seg_11",
+            Latitude = 13.096219, Longitude = 79.901850, IsSnapped = true
+        };
+        var nwReversePath = graph.GetInterpolatedRoadPath(nwTop, r09Mid, sanitizeDetours: true);
+        nwReversePath.AddRange(graph.GetInterpolatedRoadPath(r09Mid, r01West, sanitizeDetours: true).Skip(1));
+        Assert.Contains(nwReversePath, p => Math.Abs(p[0] - 13.098411) < 1e-4 && Math.Abs(p[1] - 79.902313) < 1e-4);
+        Assert.Contains(nwReversePath, p => Math.Abs(p[0] - 13.098055) < 1e-4 && Math.Abs(p[1] - 79.901562) < 1e-4);
+        Assert.Contains(nwReversePath, p => Math.Abs(p[0] - 13.096508) < 1e-4 && Math.Abs(p[1] - 79.901690) < 1e-4);
+
+        // Every consecutive chord midpoint must remain tightly on a road segment
+        var transform = CoordinateTransform.Default;
+        var allSegs = graph.GetAllSegments();
+        for (int i = 0; i < nwReversePath.Count - 1; i++)
+        {
+            var m1 = transform.GeoToMetric(nwReversePath[i][0], nwReversePath[i][1]);
+            var m2 = transform.GeoToMetric(nwReversePath[i + 1][0], nwReversePath[i + 1][1]);
+            var mid = new MetricPoint((m1.X + m2.X) * 0.5, (m1.Y + m2.Y) * 0.5);
+            double minDist = allSegs.Min(s => RoadGeometry.ProjectPointToSegment(
+                mid,
+                new MetricPoint(s.StartPoint.X, s.StartPoint.Y),
+                new MetricPoint(s.EndPoint.X, s.EndPoint.Y)).DistanceMeters);
+            Assert.True(minDist < 4.0, $"Chord {i} deviated {minDist:F2}m off road");
+        }
+    }
+
+    [Fact]
+    public void AdaptiveKalman_HandlesSparse30sSkyNavIntervalsWithoutCornerRejection()
+    {
+        var kf = new AdaptiveKalmanFilter();
+        // Rapid 165m south-to-north motion in 30s followed by slowing down to 20m in 30s
+        var pings = new[]
+        {
+            (Lat: 13.094421, Lon: 79.902630, Time: "2026-12-01T04:33:22Z"),
+            (Lat: 13.095172, Lon: 79.902311, Time: "2026-12-01T04:33:52Z"),
+            (Lat: 13.096632, Lon: 79.901608, Time: "2026-12-01T04:34:22Z"),
+            (Lat: 13.096816, Lon: 79.901595, Time: "2026-12-01T04:34:52Z"),
+            (Lat: 13.096892, Lon: 79.901594, Time: "2026-12-01T04:35:12Z"),
+            (Lat: 13.097933, Lon: 79.901579, Time: "2026-12-01T04:35:46Z")
+        };
+
+        foreach (var ping in pings)
+        {
+            long ts = DateTimeOffset.Parse(ping.Time).ToUnixTimeMilliseconds();
+            var state = kf.Update(ping.Lat, ping.Lon, ts, 3.5);
+            Assert.True(state.Accepted, $"Sparse ping at {ping.Time} should not be falsely rejected");
+            Assert.Equal(TrackingStatus.LIVE, state.Status);
+        }
     }
 
     [Fact]

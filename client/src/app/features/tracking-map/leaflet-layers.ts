@@ -642,6 +642,7 @@ export function renderTrajectoryLayer(
   if (hasCorrected) {
     if (correctedMeta.length > 0) {
       correctedMeta.forEach((pt, idx) => {
+        if (pt.isSnapped === false) return;
         const isLast = idx === correctedMeta.length - 1;
         const dot = L.circleMarker([pt.latitude, pt.longitude], {
           radius: isLast ? 5.5 : 3.5,

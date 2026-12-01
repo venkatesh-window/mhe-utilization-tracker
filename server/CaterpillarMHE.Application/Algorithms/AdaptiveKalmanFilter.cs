@@ -153,19 +153,54 @@ public sealed class AdaptiveKalmanFilter
             return Initialize(latitude, longitude, timestampMs, accuracy);
         }
 
-        double dt = rawDt;
-        if (dt <= 0)
+        if (rawDt > 10.0)
         {
-            dt = 0.001;
-        }
-        else if (dt > 10.0)
-        {
-            dt = Math.Min(dt, 10.0);
+            return UpdateSparseInterval(latitude, longitude, timestampMs, accuracy, rawDt);
         }
 
+        double dt = rawDt <= 0 ? 0.001 : rawDt;
         Predict(dt);
         _lastTimestamp = timestampMs;
 
+        return MeasureAndCorrect(latitude, longitude, accuracy, sparseFallback: null);
+    }
+
+    private KalmanFilteredState UpdateSparseInterval(
+        double latitude,
+        double longitude,
+        long timestampMs,
+        double? accuracy,
+        double rawDt)
+    {
+        double[] prevX = [.. _x!];
+        double[][] prevP = new double[4][];
+        for (int i = 0; i < 4; i++)
+        {
+            prevP[i] = [.. _p![i]];
+        }
+        long prevTs = _lastTimestamp;
+
+        // Dampen stale velocity across 10-30s gaps where yard vehicles frequently turn or stop
+        double decay = Math.Exp(-rawDt / 12.0);
+        _x![2] *= decay;
+        _x[3] *= decay;
+
+        Predict(rawDt);
+        _lastTimestamp = timestampMs;
+
+        return MeasureAndCorrect(
+            latitude,
+            longitude,
+            accuracy,
+            sparseFallback: (latitude, longitude, timestampMs, rawDt, prevX, prevP, prevTs));
+    }
+
+    private KalmanFilteredState MeasureAndCorrect(
+        double latitude,
+        double longitude,
+        double? accuracy,
+        (double Lat, double Lon, long Ts, double Dt, double[] PrevX, double[][] PrevP, long PrevTs)? sparseFallback)
+    {
         var zMetric = _transform.GeoToMetric(latitude, longitude);
         double[] y = [zMetric.X - _x![0], zMetric.Y - _x[1]];
         _lastInnovation = [y[0], y[1]];
@@ -200,6 +235,20 @@ public sealed class AdaptiveKalmanFilter
         {
             if (d2 > _outlierThreshold * 2.5)
             {
+                if (sparseFallback is { } fb)
+                {
+                    double impliedSpeed = CoordinateTransform.MetricDistance(
+                        new MetricPoint(fb.PrevX[0], fb.PrevX[1]), zMetric) / fb.Dt;
+                    if (impliedSpeed <= 18.0)
+                    {
+                        return Initialize(fb.Lat, fb.Lon, fb.Ts, accuracy);
+                    }
+
+                    _x = fb.PrevX;
+                    _p = fb.PrevP;
+                    _lastTimestamp = fb.PrevTs;
+                }
+
                 _consecutiveMissed++;
                 _lastAccepted = false;
                 return GetState()!;

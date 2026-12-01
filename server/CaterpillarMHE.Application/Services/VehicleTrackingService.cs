@@ -18,7 +18,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
     private readonly ITrackingNotificationPublisher _publisher;
 
     private readonly VehicleKalmanTracker _kalmanTracker = new();
-    private readonly HmmMapMatcher _hmmMatcher = new();
+    private readonly HmmMapMatcher _hmmMatcher = new(allowReverseFallback: true);
     private readonly ConcurrentDictionary<string, ViterbiMatcher> _viterbiMatchers = new();
     private readonly ConcurrentDictionary<string, SnappedPosition> _lastConfirmedPositions = new();
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _vehicleLocks = new();
@@ -88,8 +88,12 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
                 topK: 6,
                 previousCandidate: lastConfirmed);
 
+            var snappableCandidates = candidates.Where(c => c.DistanceMeters <= 35.0).ToList();
             var viterbi = GetViterbiMatcher(vehicleId);
-            var bestCandidate = viterbi.ProcessStep(filteredState, candidates, roadGraph);
+            var bestCandidate = viterbi.ProcessStep(
+                filteredState,
+                snappableCandidates.Count > 0 ? snappableCandidates : candidates,
+                roadGraph);
 
             var finalPosition = RoadSnapper.SnapToRoad(filteredState, bestCandidate, roadGraph, lastConfirmed);
 
@@ -392,25 +396,16 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
 
         foreach (var h in history)
         {
-            List<double[]>? roadPath = h.RoadPath;
+            List<double[]>? roadPath = null;
             SnappedPosition? currSnapped = h.IsSnapped
                 ? ResolveSnappedPosition(h, roadGraph)
                 : null;
 
-            if ((roadPath is null || roadPath.Count == 0) && currSnapped is not null)
-            {
-                if (prevSnapped is not null && roadGraph.IsBuilt)
-                {
-                    roadPath = roadGraph.GetInterpolatedRoadPath(prevSnapped, currSnapped, sanitizeDetours: true);
-                }
-                else
-                {
-                    roadPath = [[h.Latitude, h.Longitude]];
-                }
-            }
-
             if (currSnapped is not null)
             {
+                roadPath = prevSnapped is not null && roadGraph.IsBuilt
+                    ? roadGraph.GetInterpolatedRoadPath(prevSnapped, currSnapped, sanitizeDetours: true)
+                    : [[h.Latitude, h.Longitude]];
                 prevSnapped = currSnapped;
             }
 
@@ -457,7 +452,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
             }
             else
             {
-                var nearby = roadGraph.FindSegmentsNear(metric.X, metric.Y, 25.0);
+                var nearby = roadGraph.FindSegmentsNear(metric.X, metric.Y, 40.0);
                 var bestSeg = nearby
                     .Where(s => string.IsNullOrEmpty(h.RoadId) || s.RoadId == h.RoadId)
                     .Select(s => new
@@ -500,6 +495,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
         var flattened = new List<double[]>();
         foreach (var pt in points)
         {
+            if (!pt.IsSnapped) continue;
             if (pt.RoadPath is { Count: > 0 })
             {
                 foreach (var coord in pt.RoadPath)

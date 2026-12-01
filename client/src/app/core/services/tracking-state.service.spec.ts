@@ -175,4 +175,28 @@ describe('TrackingStateService', () => {
     expect(service.activeTrajectory()).toEqual([[13.09375, 79.90755], [13.09376, 79.90738]]);
     expect(service.focusVehicleTrigger()).toBe(1);
   });
+
+  it('should not append unsnapped off-road SignalR points to the blue corrected trajectory', async () => {
+    service.initialize();
+    await flushInitialRequests();
+
+    vehicleUpdate$.next({
+      vehicleId: 'MH_OFFROAD',
+      latitude: 13.095057,
+      longitude: 79.907573,
+      rawLatitude: 13.095057,
+      rawLongitude: 79.907573,
+      roadId: null,
+      roadName: null,
+      heading: 0,
+      speed: 0,
+      trackingStatus: 'PREDICTED',
+      confidenceScore: 0.1,
+      isSnapped: false,
+      timestamp: '2026-12-01T04:20:47.000Z'
+    });
+
+    expect(service.activeRawTrajectory()).toEqual([[13.095057, 79.907573]]);
+    expect(service.activeTrajectory()).toEqual([]);
+  });
 });
