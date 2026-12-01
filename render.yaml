@@ -2,6 +2,7 @@ services:
   - type: web
     name: caterpillar-mhe-api
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     autoDeploy: true
@@ -15,6 +16,8 @@ services:
       - key: SKYNAV_API_URL
         sync: false
       - key: SKYNAV_AUTHORIZATION_KEY
+        sync: false
+      - key: SKYNAV_DEFAULT_VEHICLE_ID
         sync: false
       - key: SKYNAV_AUTH_HEADER
         value: Authorization
@@ -34,7 +37,3 @@ services:
         value: "+05:30"
       - key: SKYNAV_ALLOWED_HOSTS
         value: .skynavgps.com
-      - key: SKYNAV_WEBHOOK_SECRET
-        sync: false
-      - key: APP_CONTROL_API_KEY
-        sync: false
