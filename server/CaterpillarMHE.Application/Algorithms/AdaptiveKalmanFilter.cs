@@ -146,6 +146,12 @@ public sealed class AdaptiveKalmanFilter
             return Initialize(latitude, longitude, timestampMs, accuracy);
         }
 
+        if (timestampMs < _lastTimestamp)
+        {
+            // Ignore strictly out-of-order delayed packets so the filter clock and velocity never rewind
+            return GetState()!;
+        }
+
         double rawDt = (timestampMs - _lastTimestamp) / 1000.0;
         if (rawDt > 30.0 || _consecutiveMissed >= _maxMissedUpdates)
         {

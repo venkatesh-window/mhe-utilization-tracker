@@ -22,6 +22,7 @@ describe('TrackingMapPageComponent (DOM + Leaflet Integration)', () => {
   const vehiclesInit$ = new Subject<VehiclePosition[]>();
   const vehicleUpdate$ = new Subject<VehiclePosition>();
   const trackingReset$ = new Subject<TrackingResetEvent>();
+  const reconnected$ = new Subject<void>();
 
   const mockSignalr = {
     isConnected: signal(true),
@@ -32,6 +33,7 @@ describe('TrackingMapPageComponent (DOM + Leaflet Integration)', () => {
     vehiclesInit$: vehiclesInit$.asObservable(),
     vehicleUpdate$: vehicleUpdate$.asObservable(),
     trackingReset$: trackingReset$.asObservable(),
+    reconnected$: reconnected$.asObservable(),
     connect: jasmine.createSpy('connect').and.returnValue(Promise.resolve()),
     setPollInterval: jasmine.createSpy('setPollInterval').and.returnValue(Promise.resolve({
       state: 'POLLING',

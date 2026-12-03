@@ -111,10 +111,19 @@ export class TrackingStateService {
   private initialized = false;
   private lastKnownPollCount = -1;
   private pathLoadSeq = 0;
+  private pathRefreshTimer: ReturnType<typeof setTimeout> | null = null;
+  private resyncInFlight: Promise<void> | null = null;
 
   initialize(): void {
     if (this.initialized) return;
     this.initialized = true;
+
+    this.destroyRef.onDestroy(() => {
+      if (this.pathRefreshTimer !== null) {
+        clearTimeout(this.pathRefreshTimer);
+        this.pathRefreshTimer = null;
+      }
+    });
 
     this.signalr.roadsInit$
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -135,11 +144,20 @@ export class TrackingStateService {
     this.signalr.liveStatus$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(status => {
+        const backendRestarted = this.lastKnownPollCount >= 0 && status.totalPolls < this.lastKnownPollCount;
         this.liveStatus.set(status);
-        if (this.lastKnownPollCount >= 0 && status.totalPolls !== this.lastKnownPollCount) {
+        if (backendRestarted) {
+          void this.handleSignalrReconnected();
+        } else if (this.lastKnownPollCount >= 0 && status.totalPolls !== this.lastKnownPollCount) {
           void this.refreshCatalogAndLogs();
         }
         this.lastKnownPollCount = status.totalPolls;
+      });
+
+    this.signalr.reconnected$
+      ?.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        void this.handleSignalrReconnected();
       });
 
     this.signalr.vehiclesInit$
@@ -274,7 +292,8 @@ export class TrackingStateService {
     try {
       const res = await firstValueFrom(this.api.fetchVehiclePath(cleanId, 1000));
       if (!res || typeof res.vehicleId !== 'string') return;
-      if (seq !== this.pathLoadSeq && this.selectedVehicleId() !== cleanId) return;
+      const activeSelected = this.selectedVehicleId();
+      if (seq !== this.pathLoadSeq || (activeSelected !== null && activeSelected !== cleanId)) return;
 
       if (res.database) {
         this.databaseMode.set(res.database);
@@ -310,11 +329,29 @@ export class TrackingStateService {
       // Fallback to legacy history endpoint if needed
       try {
         const hist = await firstValueFrom(this.api.fetchVehicleHistory(cleanId, 500));
+        const activeSelected = this.selectedVehicleId();
+        if (seq !== this.pathLoadSeq || (activeSelected !== null && activeSelected !== cleanId)) return;
         if (hist?.trajectory?.length > 0) {
-          this.trajectories.update(prev => ({
-            ...prev,
-            [cleanId]: hist.trajectory.map(pt => [pt.latitude, pt.longitude] as LatLngTuple)
-          }));
+          const snappedCoords: LatLngTuple[] = [];
+          for (const pt of hist.trajectory) {
+            if (pt.isSnapped === false) continue;
+            if (Array.isArray(pt.roadPath) && pt.roadPath.length > 0) {
+              for (const c of pt.roadPath) {
+                if (Array.isArray(c) && c.length >= 2) {
+                  const last = snappedCoords[snappedCoords.length - 1];
+                  if (!last || Math.abs(last[0] - c[0]) > 1e-6 || Math.abs(last[1] - c[1]) > 1e-6) {
+                    snappedCoords.push([c[0], c[1]]);
+                  }
+                }
+              }
+            }
+          }
+          if (snappedCoords.length > 0) {
+            this.trajectories.update(prev => ({
+              ...prev,
+              [cleanId]: snappedCoords
+            }));
+          }
           this.rawTrajectories.update(prev => ({
             ...prev,
             [cleanId]: hist.trajectory
@@ -364,47 +401,168 @@ export class TrackingStateService {
     await this.loadApiFetchLogs(null);
   }
 
+  private scheduleSelectedPathReload(vehicleId: string): void {
+    if (this.pathRefreshTimer !== null) {
+      clearTimeout(this.pathRefreshTimer);
+    }
+    this.pathRefreshTimer = setTimeout(() => {
+      this.pathRefreshTimer = null;
+      if (this.selectedVehicleId() === vehicleId) {
+        void this.loadVehiclePath(vehicleId, false);
+      }
+    }, 150);
+  }
+
+  private async handleSignalrReconnected(): Promise<void> {
+    if (this.resyncInFlight) {
+      return this.resyncInFlight;
+    }
+
+    const work = (async () => {
+      if (this.pathRefreshTimer !== null) {
+        clearTimeout(this.pathRefreshTimer);
+        this.pathRefreshTimer = null;
+      }
+      const selected = this.selectedVehicleId();
+      this.trajectories.update(prev => (selected && prev[selected] ? { [selected]: prev[selected] } : {}));
+      this.rawTrajectories.update(prev => (selected && prev[selected] ? { [selected]: prev[selected] } : {}));
+
+      try {
+        const status = await firstValueFrom(this.api.fetchLiveStatus());
+        this.liveStatus.set(status);
+        this.lastKnownPollCount = status.totalPolls;
+      } catch {
+        // Keep current status on transient error
+      }
+
+      await this.refreshCatalogAndLogs();
+
+      try {
+        const activeVehicles = await firstValueFrom(this.api.fetchVehicles());
+        if (Array.isArray(activeVehicles) && activeVehicles.length > 0) {
+          this.mergeInitialVehicles(activeVehicles);
+        }
+      } catch {
+        // Keep existing vehicles map on transient error
+      }
+
+      const currentSelected = this.selectedVehicleId();
+      if (currentSelected) {
+        await this.loadVehiclePath(currentSelected, false);
+      }
+    })();
+
+    this.resyncInFlight = work;
+    try {
+      await work;
+    } finally {
+      if (this.resyncInFlight === work) {
+        this.resyncInFlight = null;
+      }
+    }
+  }
+
+  private static metricDistanceMeters(a: LatLngTuple, b: LatLngTuple): number {
+    const cosLat = Math.cos((13.0964 * Math.PI) / 180);
+    const dLat = (b[0] - a[0]) * 110540;
+    const dLon = (b[1] - a[1]) * 111320 * cosLat;
+    return Math.hypot(dLat, dLon);
+  }
+
+  private static parseTimestampMs(iso: string | null | undefined): number | null {
+    if (!iso) return null;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? ms : null;
+  }
+
   private handleVehicleUpdate(data: VehiclePosition): void {
     const { vehicleId, latitude, longitude, rawLatitude, rawLongitude, roadPath } = data;
+    if (!vehicleId) return;
+
+    const existing = this.vehicles()[vehicleId];
+    const existingMs = TrackingStateService.parseTimestampMs(existing?.timestamp);
+    const incomingMs = TrackingStateService.parseTimestampMs(data.timestamp);
+    if (existingMs !== null && incomingMs !== null && incomingMs < existingMs) {
+      // Ignore out-of-order delayed telemetry packets so trajectories never jump backward
+      return;
+    }
+
+    const isSameSnapshot =
+      !!existing &&
+      existing.timestamp === data.timestamp &&
+      Math.abs(existing.latitude - latitude) <= 1e-6 &&
+      Math.abs(existing.longitude - longitude) <= 1e-6;
 
     this.vehicles.update(prev => ({ ...prev, [vehicleId]: data }));
     if (!this.selectedVehicleId()) {
       this.selectedVehicleId.set(vehicleId);
     }
 
+    const rawLat = typeof rawLatitude === 'number' ? rawLatitude : latitude;
+    const rawLon = typeof rawLongitude === 'number' ? rawLongitude : longitude;
+    let needsResync = false;
+
     if (data.isSnapped && typeof latitude === 'number' && typeof longitude === 'number') {
+      const validPath: LatLngTuple[] = Array.isArray(roadPath)
+        ? roadPath
+            .filter((pt): pt is LatLngTuple => Array.isArray(pt) && pt.length >= 2)
+            .map(pt => [pt[0], pt[1]] as LatLngTuple)
+        : [];
+
       this.trajectories.update(prev => {
         const list = prev[vehicleId] ? [...prev[vehicleId]] : [];
-        if (Array.isArray(roadPath) && roadPath.length > 0) {
-          for (const pt of roadPath) {
-            if (Array.isArray(pt) && pt.length >= 2) {
-              const last = list[list.length - 1];
-              if (!last || Math.abs(last[0] - pt[0]) > 1e-6 || Math.abs(last[1] - pt[1]) > 1e-6) {
-                list.push([pt[0], pt[1]]);
-              }
+        if (validPath.length > 0) {
+          const last = list[list.length - 1];
+          if (last && TrackingStateService.metricDistanceMeters(last, validPath[0]) > 15.0) {
+            // Never bridge a disconnected jump (>15m) with a straight off-road chord
+            needsResync = true;
+            if (vehicleId === this.selectedVehicleId()) {
+              return prev;
+            }
+            return validPath.length >= 2 ? { ...prev, [vehicleId]: validPath } : prev;
+          }
+
+          for (const pt of validPath) {
+            const tail = list[list.length - 1];
+            if (!tail || Math.abs(tail[0] - pt[0]) > 1e-6 || Math.abs(tail[1] - pt[1]) > 1e-6) {
+              list.push(pt);
             }
           }
-        } else {
-          const last = list[list.length - 1];
-          if (!last || Math.abs(last[0] - latitude) > 1e-6 || Math.abs(last[1] - longitude) > 1e-6) {
-            list.push([latitude, longitude]);
-          }
+          return { ...prev, [vehicleId]: list };
+        }
+
+        const last = list[list.length - 1];
+        if (!last) {
+          list.push([latitude, longitude]);
+          return { ...prev, [vehicleId]: list };
+        }
+
+        const stepDist = TrackingStateService.metricDistanceMeters(last, [latitude, longitude]);
+        if (stepDist > 1.5) {
+          // A movement update without roadPath must reload the server road-matched path rather than draw a chord
+          needsResync = true;
+        }
+        return prev;
+      });
+    }
+
+    if (needsResync && vehicleId === this.selectedVehicleId()) {
+      this.scheduleSelectedPathReload(vehicleId);
+    }
+
+    if (!isSameSnapshot && !needsResync && typeof rawLat === 'number' && typeof rawLon === 'number') {
+      this.rawTrajectories.update(prev => {
+        const list = prev[vehicleId] ? [...prev[vehicleId]] : [];
+        const last = list[list.length - 1];
+        if (!last || Math.abs(last[0] - rawLat) > 1e-6 || Math.abs(last[1] - rawLon) > 1e-6) {
+          list.push([rawLat, rawLon]);
         }
         return { ...prev, [vehicleId]: list };
       });
     }
 
-    const rawLat = typeof rawLatitude === 'number' ? rawLatitude : latitude;
-    const rawLon = typeof rawLongitude === 'number' ? rawLongitude : longitude;
-    if (typeof rawLat === 'number' && typeof rawLon === 'number') {
-      this.rawTrajectories.update(prev => {
-        const list = prev[vehicleId] ? [...prev[vehicleId]] : [];
-        const last = list[list.length - 1];
-        if (!last || last[0] !== rawLat || last[1] !== rawLon) {
-          list.push([rawLat, rawLon]);
-        }
-        return { ...prev, [vehicleId]: list };
-      });
+    if (isSameSnapshot) {
+      return;
     }
 
     this.vehicleCatalog.update(prev => {

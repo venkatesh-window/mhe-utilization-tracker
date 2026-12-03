@@ -333,5 +333,21 @@ public sealed class ApiAndSignalRIntegrationTests : IClassFixture<ApiAndSignalRI
         // Reconstructed blue line must bend through NW corner & R09 junction rather than cutting diagonally
         Assert.Contains(pathRes.CorrectedPath, p => Math.Abs(p[0] - 13.098411) < 1e-4 && Math.Abs(p[1] - 79.902313) < 1e-4);
         Assert.Contains(pathRes.CorrectedPath, p => Math.Abs(p[0] - 13.098055) < 1e-4 && Math.Abs(p[1] - 79.901562) < 1e-4);
+
+        // Stale out-of-order observation from 2017 at SE yard must not rewind live location or inject a backward chord
+        var staleResp = await client.PostAsJsonAsync("/api/tracking/observation", new ObservationRequestDto
+        {
+            VehicleId = "MH_NW",
+            Latitude = 13.09375,
+            Longitude = 79.90755,
+            Accuracy = 3.5,
+            Timestamp = "2017-01-02T11:42:48.000Z"
+        });
+        Assert.Equal(HttpStatusCode.Created, staleResp.StatusCode);
+
+        var locAfterStale = await client.GetFromJsonAsync<VehicleUpdateDto>("/api/live-tracking/vehicles/MH_NW/location");
+        Assert.NotNull(locAfterStale);
+        Assert.InRange(locAfterStale!.Latitude, 13.0948, 13.0952);
+        Assert.InRange(locAfterStale.Longitude, 79.9023, 79.9027);
     }
 }

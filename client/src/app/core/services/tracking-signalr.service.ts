@@ -25,6 +25,7 @@ export class TrackingSignalrService implements OnDestroy {
   private readonly vehiclesInitSubject = new Subject<VehiclePosition[]>();
   private readonly vehicleUpdateSubject = new Subject<VehiclePosition>();
   private readonly trackingResetSubject = new Subject<TrackingResetEvent>();
+  private readonly reconnectedSubject = new Subject<void>();
 
   private connection: HubConnection | null = null;
   private startPromise: Promise<void> | null = null;
@@ -38,6 +39,7 @@ export class TrackingSignalrService implements OnDestroy {
   readonly vehiclesInit$: Observable<VehiclePosition[]> = this.vehiclesInitSubject.asObservable();
   readonly vehicleUpdate$: Observable<VehiclePosition> = this.vehicleUpdateSubject.asObservable();
   readonly trackingReset$: Observable<TrackingResetEvent> = this.trackingResetSubject.asObservable();
+  readonly reconnected$: Observable<void> = this.reconnectedSubject.asObservable();
 
   async connect(): Promise<void> {
     if (this.connection && this.connection.state === HubConnectionState.Connected) {
@@ -79,7 +81,10 @@ export class TrackingSignalrService implements OnDestroy {
     this.handlersRegistered = true;
 
     conn.onreconnecting(() => this.isConnected.set(false));
-    conn.onreconnected(() => this.isConnected.set(true));
+    conn.onreconnected(() => {
+      this.isConnected.set(true);
+      this.reconnectedSubject.next();
+    });
     conn.onclose(() => this.isConnected.set(false));
 
     conn.on('roads:init', (roads: Road[]) => this.roadsInitSubject.next(roads));
@@ -127,5 +132,6 @@ export class TrackingSignalrService implements OnDestroy {
     this.vehiclesInitSubject.complete();
     this.vehicleUpdateSubject.complete();
     this.trackingResetSubject.complete();
+    this.reconnectedSubject.complete();
   }
 }

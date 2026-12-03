@@ -22,6 +22,7 @@ describe('TrackingStateService', () => {
   const vehiclesInit$ = new Subject<VehiclePosition[]>();
   const vehicleUpdate$ = new Subject<VehiclePosition>();
   const trackingReset$ = new Subject<TrackingResetEvent>();
+  const reconnected$ = new Subject<void>();
 
   const mockSignalr = {
     isConnected: signal(true),
@@ -32,6 +33,7 @@ describe('TrackingStateService', () => {
     vehiclesInit$: vehiclesInit$.asObservable(),
     vehicleUpdate$: vehicleUpdate$.asObservable(),
     trackingReset$: trackingReset$.asObservable(),
+    reconnected$: reconnected$.asObservable(),
     connect: jasmine.createSpy('connect').and.returnValue(Promise.resolve()),
     setPollInterval: jasmine.createSpy('setPollInterval').and.returnValue(Promise.resolve(null)),
     syncLiveNow: jasmine.createSpy('syncLiveNow').and.returnValue(Promise.resolve(null)),
@@ -198,5 +200,110 @@ describe('TrackingStateService', () => {
 
     expect(service.activeRawTrajectory()).toEqual([[13.095057, 79.907573]]);
     expect(service.activeTrajectory()).toEqual([]);
+  });
+
+  it('should never stitch a straight chord on discontinuous SignalR updates and should resync on reconnect', async () => {
+    service.initialize();
+    await flushInitialRequests();
+
+    service.selectVehicle('869888060374665');
+    const pathReq = httpMock.expectOne(r => r.url.includes('/api/live-tracking/vehicle-path'));
+    pathReq.flush({
+      vehicleId: '869888060374665',
+      totalLoggedObservations: 1,
+      rawPointCount: 1,
+      correctedStepCount: 1,
+      rawPoints: [{ latitude: 13.097212, longitude: 79.901583, source: 'skynav_api', timestamp: '2026-12-03T03:00:00.000Z' }],
+      correctedPath: [[13.097074, 79.901608]],
+      correctedPoints: [{ latitude: 13.097074, longitude: 79.901608, roadId: 'R09', isSnapped: true, speed: 0, trackingStatus: 'LIVE', confidenceScore: 0.9, timestamp: '2026-12-03T03:00:00.000Z' }]
+    });
+    await Promise.resolve();
+
+    // Discontinuous bare update across plant (missing/1-point roadPath) must NOT stitch directly NW -> SE
+    vehicleUpdate$.next({
+      vehicleId: '869888060374665',
+      latitude: 13.094694,
+      longitude: 79.906606,
+      rawLatitude: 13.09468,
+      rawLongitude: 79.906463,
+      roadId: 'R02',
+      roadName: 'Road 02',
+      heading: 180,
+      speed: 2,
+      trackingStatus: 'LIVE',
+      confidenceScore: 0.9,
+      isSnapped: true,
+      timestamp: '2026-12-03T03:05:00.000Z',
+      roadPath: []
+    });
+
+    // Trajectory stays uncorrupted instead of containing [NW, SE] straight chord
+    expect(service.activeTrajectory()).toEqual([[13.097074, 79.901608]]);
+
+    // Older out-of-order timestamp must also be dropped cleanly
+    vehicleUpdate$.next({
+      vehicleId: '869888060374665',
+      latitude: 13.09375,
+      longitude: 79.90755,
+      rawLatitude: 13.09375,
+      rawLongitude: 79.90755,
+      roadId: 'R01',
+      heading: 0,
+      speed: 0,
+      trackingStatus: 'LIVE',
+      confidenceScore: 0.9,
+      isSnapped: true,
+      timestamp: '2026-12-03T02:50:00.000Z',
+      roadPath: [[13.09375, 79.90755]]
+    });
+    expect(service.vehicles()['869888060374665']?.timestamp).toBe('2026-12-03T03:05:00.000Z');
+
+    // SignalR reconnect reloads authoritative server-matched trajectory
+    reconnected$.next();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const statusReq = httpMock.expectOne(r => r.url.endsWith('/api/live-tracking/status'));
+    statusReq.flush({
+      state: 'CONNECTED',
+      isConfigured: true,
+      isPolling: true,
+      provider: 'SkyNav GPS API v2',
+      targetHost: 'demo.skynavgps.com',
+      pollIntervalSeconds: 3,
+      totalPolls: 5,
+      successfulPolls: 5,
+      failedPolls: 0,
+      totalIngestedObservations: 10,
+      activeVehicleCount: 1,
+      activeVehicleIds: ['869888060374665']
+    });
+    await new Promise(resolve => setTimeout(resolve, 0));
+    httpMock.expectOne(r => r.url.endsWith('/api/live-tracking/vehicle-catalog')).flush([]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    httpMock.expectOne(r => r.url.includes('/api/live-tracking/fetch-logs')).flush({ database: 'mongodb', count: 0, logs: [] });
+    await new Promise(resolve => setTimeout(resolve, 0));
+    httpMock.expectOne(r => r.url.endsWith('/api/live-tracking/vehicles')).flush([]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    const reloadReq = httpMock.expectOne(r => r.url.includes('/api/live-tracking/vehicle-path'));
+    reloadReq.flush({
+      vehicleId: '869888060374665',
+      totalLoggedObservations: 2,
+      rawPointCount: 2,
+      correctedStepCount: 2,
+      rawPoints: [
+        { latitude: 13.097212, longitude: 79.901583, source: 'skynav_api', timestamp: '2026-12-03T03:00:00.000Z' },
+        { latitude: 13.09468, longitude: 79.906463, source: 'skynav_api', timestamp: '2026-12-03T03:05:00.000Z' }
+      ],
+      correctedPath: [
+        [13.097074, 79.901608],
+        [13.098055, 79.901562],
+        [13.098994, 79.906905],
+        [13.094694, 79.906606]
+      ],
+      correctedPoints: []
+    });
+    await Promise.resolve();
+    expect(service.activeTrajectory().length).toBe(4);
+    expect(service.activeTrajectory()).toContain([13.098055, 79.901562]);
   });
 });

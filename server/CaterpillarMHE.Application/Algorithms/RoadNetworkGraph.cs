@@ -199,6 +199,7 @@ public sealed class RoadNetworkGraph
         const double maxTightJunctionMeters = 8.5;
         const double maxFallbackJunctionMeters = 20.0;
         var tightConnectedRoadPairs = new HashSet<(string, string)>();
+        var candidateTight = new List<(RoadSegment SegA, RoadSegment SegB, PhysicalJunction Junc, double Dist)>();
         var candidateFallbacks = new List<(RoadSegment SegA, RoadSegment SegB, PhysicalJunction Junc, double Dist)>();
 
         for (int i = 0; i < allSegments.Count; i++)
@@ -216,7 +217,7 @@ public sealed class RoadNetworkGraph
 
                 if (dist <= maxTightJunctionMeters)
                 {
-                    AddBidirectionalPhysicalCrossEdge(segA, segB, juncAtoB);
+                    candidateTight.Add((segA, segB, juncAtoB, dist));
                     string rMin = string.CompareOrdinal(segA.RoadId, segB.RoadId) <= 0 ? segA.RoadId : segB.RoadId;
                     string rMax = string.CompareOrdinal(segA.RoadId, segB.RoadId) <= 0 ? segB.RoadId : segA.RoadId;
                     tightConnectedRoadPairs.Add((rMin, rMax));
@@ -234,6 +235,27 @@ public sealed class RoadNetworkGraph
             }
         }
 
+        // Skip redundant Y-fork median shortcuts (>1.5m gap) when an adjacent segment pair on the same
+        // two roads already forms a tighter crossing/junction nearby.
+        foreach (var cand in candidateTight)
+        {
+            if (cand.Dist > 1.5)
+            {
+                bool hasTighterNeighborJunction = candidateTight.Any(other =>
+                    ((other.SegA.RoadId == cand.SegA.RoadId && other.SegB.RoadId == cand.SegB.RoadId) ||
+                     (other.SegA.RoadId == cand.SegB.RoadId && other.SegB.RoadId == cand.SegA.RoadId)) &&
+                    other.Dist + 1.0 < cand.Dist &&
+                    Math.Abs((other.SegA.RoadId == cand.SegA.RoadId ? other.SegA.SegmentIndex : other.SegB.SegmentIndex) - cand.SegA.SegmentIndex) <= 2 &&
+                    Math.Abs((other.SegB.RoadId == cand.SegB.RoadId ? other.SegB.SegmentIndex : other.SegA.SegmentIndex) - cand.SegB.SegmentIndex) <= 2);
+                if (hasTighterNeighborJunction)
+                {
+                    continue;
+                }
+            }
+
+            AddBidirectionalPhysicalCrossEdge(cand.SegA, cand.SegB, cand.Junc);
+        }
+
         foreach (var group in candidateFallbacks.GroupBy(c =>
                      string.CompareOrdinal(c.SegA.RoadId, c.SegB.RoadId) <= 0
                          ? (c.SegA.RoadId, c.SegB.RoadId)
@@ -247,8 +269,9 @@ public sealed class RoadNetworkGraph
 
     private void AddBidirectionalPhysicalCrossEdge(RoadSegment segA, RoadSegment segB, PhysicalJunction juncAtoB)
     {
-        double penaltyAtoB = !segA.IsNoTruckZone && segB.IsNoTruckZone ? 250.0 : 0.0;
-        double penaltyBtoA = !segB.IsNoTruckZone && segA.IsNoTruckZone ? 250.0 : 0.0;
+        double gapPenalty = juncAtoB.GapMeters > 0.5 ? juncAtoB.GapMeters * 4.0 : 0.0;
+        double penaltyAtoB = gapPenalty + (!segA.IsNoTruckZone && segB.IsNoTruckZone ? 250.0 : 0.0);
+        double penaltyBtoA = gapPenalty + (!segB.IsNoTruckZone && segA.IsNoTruckZone ? 250.0 : 0.0);
 
         AddPhysicalEdge(segA.SegmentId, segB.SegmentId, juncAtoB, penaltyAtoB, isSameRoad: false);
         var juncBtoA = new PhysicalJunction(
@@ -563,7 +586,12 @@ public sealed class RoadNetworkGraph
         var segB = GetSegment(posB.SegmentId!);
         if (segA is null || segB is null)
         {
-            return [[posA.Latitude, posA.Longitude], [posB.Latitude, posB.Longitude]];
+            double fallbackDirect = CoordinateTransform.MetricDistance(
+                _transform.GeoToMetric(posA.Latitude, posA.Longitude),
+                _transform.GeoToMetric(posB.Latitude, posB.Longitude));
+            return fallbackDirect <= 12.0
+                ? [[posA.Latitude, posA.Longitude], [posB.Latitude, posB.Longitude]]
+                : [[posB.Latitude, posB.Longitude]];
         }
 
         var mA = _transform.GeoToMetric(posA.Latitude, posA.Longitude);
@@ -618,7 +646,7 @@ public sealed class RoadNetworkGraph
             return physicalPath;
         }
 
-        return BuildFallbackSameRoadOrDirect(posA, posB, dedup: true);
+        return BuildFallbackSameRoadOrDirect(posA, posB, dedup: true, allowDirectChord: false);
     }
 
     private bool HasCleanPhysicalJunctions(IReadOnlyList<string> segIds)
@@ -698,7 +726,11 @@ public sealed class RoadNetworkGraph
         return path;
     }
 
-    private List<double[]> BuildFallbackSameRoadOrDirect(SnappedPosition posA, SnappedPosition posB, bool dedup)
+    private List<double[]> BuildFallbackSameRoadOrDirect(
+        SnappedPosition posA,
+        SnappedPosition posB,
+        bool dedup,
+        bool allowDirectChord = true)
     {
         if (!string.IsNullOrEmpty(posA.RoadId) && posA.RoadId == posB.RoadId &&
             _roads.TryGetValue(posA.RoadId, out var road) &&
@@ -730,6 +762,17 @@ public sealed class RoadNetworkGraph
             }
             AddPt(posB.Latitude, posB.Longitude);
             return roadPath;
+        }
+
+        if (!allowDirectChord)
+        {
+            double directMeters = CoordinateTransform.MetricDistance(
+                _transform.GeoToMetric(posA.Latitude, posA.Longitude),
+                _transform.GeoToMetric(posB.Latitude, posB.Longitude));
+            if (directMeters > 12.0)
+            {
+                return [[posB.Latitude, posB.Longitude]];
+            }
         }
 
         return

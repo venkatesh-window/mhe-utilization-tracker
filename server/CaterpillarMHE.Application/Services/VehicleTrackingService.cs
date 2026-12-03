@@ -21,6 +21,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
     private readonly HmmMapMatcher _hmmMatcher = new(allowReverseFallback: true);
     private readonly ConcurrentDictionary<string, ViterbiMatcher> _viterbiMatchers = new();
     private readonly ConcurrentDictionary<string, SnappedPosition> _lastConfirmedPositions = new();
+    private readonly ConcurrentDictionary<string, DateTime> _latestStateTimestamps = new();
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _vehicleLocks = new();
 
     public VehicleTrackingService(
@@ -77,10 +78,46 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
                 UpdatedAt = now
             }, ct);
 
-            var filteredState = _kalmanTracker.Update(vehicleId, lat, lon, obsTimeMs, raw.Accuracy);
+            var existingState = await _vehicleStateRepo.GetByVehicleIdAsync(vehicleId, ct);
+            DateTime? latestProcessedTs = _latestStateTimestamps.TryGetValue(vehicleId, out var memTs)
+                ? memTs
+                : existingState?.Timestamp;
+            if (latestProcessedTs.HasValue && obsDate < latestProcessedTs.Value)
+            {
+                return existingState is not null
+                    ? MapStateToDto(existingState)
+                    : new VehicleUpdateDto
+                    {
+                        VehicleId = vehicleId,
+                        Latitude = lat,
+                        Longitude = lon,
+                        RawLatitude = lat,
+                        RawLongitude = lon,
+                        Speed = raw.Speed ?? 0,
+                        Heading = raw.Heading,
+                        IsSnapped = false,
+                        Timestamp = obsDate.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture)
+                    };
+            }
 
             var roadGraph = _roadNetworkService.GetGraph();
-            _lastConfirmedPositions.TryGetValue(vehicleId, out var lastConfirmed);
+            if (!_lastConfirmedPositions.TryGetValue(vehicleId, out var lastConfirmed) &&
+                existingState is not null &&
+                existingState.IsSnapped &&
+                roadGraph.IsBuilt)
+            {
+                lastConfirmed = ResolveSnappedPositionFromState(existingState, roadGraph);
+                if (lastConfirmed is not null && !string.IsNullOrEmpty(lastConfirmed.SegmentId))
+                {
+                    _lastConfirmedPositions[vehicleId] = lastConfirmed;
+                }
+                else
+                {
+                    lastConfirmed = null;
+                }
+            }
+
+            var filteredState = _kalmanTracker.Update(vehicleId, lat, lon, obsTimeMs, raw.Accuracy);
 
             var candidates = RoadCandidateGenerator.GenerateRoadCandidates(
                 filteredState,
@@ -110,6 +147,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
                 }
                 _lastConfirmedPositions[vehicleId] = finalPosition;
             }
+            _latestStateTimestamps[vehicleId] = obsDate;
 
             now = DateTime.UtcNow;
             await _vehicleStateRepo.UpsertAsync(new VehicleState
@@ -430,49 +468,28 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
         return result;
     }
 
+    private static SnappedPosition ResolveSnappedPositionFromState(VehicleState state, RoadNetworkGraph roadGraph)
+    {
+        var (segmentId, tVal) = ResolveSegmentAndT(state.Latitude, state.Longitude, state.RoadId, segmentId: null, roadGraph);
+        return new SnappedPosition
+        {
+            Latitude = state.Latitude,
+            Longitude = state.Longitude,
+            SegmentId = segmentId,
+            T = tVal,
+            RoadId = state.RoadId,
+            RoadName = state.RoadName,
+            Heading = state.Heading,
+            Speed = state.Speed,
+            TrackingStatus = state.TrackingStatus,
+            ConfidenceScore = state.ConfidenceScore,
+            IsSnapped = state.IsSnapped
+        };
+    }
+
     private static SnappedPosition ResolveSnappedPosition(TrackingHistory h, RoadNetworkGraph roadGraph)
     {
-        string? segmentId = h.SegmentId;
-        double? tVal = null;
-
-        if (roadGraph.IsBuilt)
-        {
-            var metric = CoordinateTransform.Default.GeoToMetric(h.Latitude, h.Longitude);
-            if (!string.IsNullOrEmpty(segmentId))
-            {
-                var seg = roadGraph.GetSegment(segmentId);
-                if (seg is not null)
-                {
-                    var proj = RoadGeometry.ProjectPointToSegment(
-                        metric,
-                        new MetricPoint(seg.StartPoint.X, seg.StartPoint.Y),
-                        new MetricPoint(seg.EndPoint.X, seg.EndPoint.Y));
-                    tVal = proj.T;
-                }
-            }
-            else
-            {
-                var nearby = roadGraph.FindSegmentsNear(metric.X, metric.Y, 40.0);
-                var bestSeg = nearby
-                    .Where(s => string.IsNullOrEmpty(h.RoadId) || s.RoadId == h.RoadId)
-                    .Select(s => new
-                    {
-                        Segment = s,
-                        Proj = RoadGeometry.ProjectPointToSegment(
-                            metric,
-                            new MetricPoint(s.StartPoint.X, s.StartPoint.Y),
-                            new MetricPoint(s.EndPoint.X, s.EndPoint.Y))
-                    })
-                    .OrderBy(x => x.Proj.DistanceMeters)
-                    .FirstOrDefault();
-
-                if (bestSeg is not null)
-                {
-                    segmentId = bestSeg.Segment.SegmentId;
-                    tVal = bestSeg.Proj.T;
-                }
-            }
-        }
+        var (segmentId, tVal) = ResolveSegmentAndT(h.Latitude, h.Longitude, h.RoadId, h.SegmentId, roadGraph);
 
         return new SnappedPosition
         {
@@ -488,6 +505,66 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
             ConfidenceScore = h.ConfidenceScore,
             IsSnapped = h.IsSnapped
         };
+    }
+
+    private static (string? SegmentId, double? T) ResolveSegmentAndT(
+        double latitude,
+        double longitude,
+        string? roadId,
+        string? segmentId,
+        RoadNetworkGraph roadGraph)
+    {
+        double? tVal = null;
+
+        if (!roadGraph.IsBuilt)
+        {
+            return (segmentId, null);
+        }
+
+        var metric = CoordinateTransform.Default.GeoToMetric(latitude, longitude);
+        if (!string.IsNullOrEmpty(segmentId) && roadGraph.GetSegment(segmentId) is { } seg)
+        {
+            var proj = RoadGeometry.ProjectPointToSegment(
+                metric,
+                new MetricPoint(seg.StartPoint.X, seg.StartPoint.Y),
+                new MetricPoint(seg.EndPoint.X, seg.EndPoint.Y));
+            tVal = proj.T;
+            return (segmentId, tVal);
+        }
+
+        segmentId = null;
+        var nearby = roadGraph.FindSegmentsNear(metric.X, metric.Y, 45.0);
+        var bestSeg = nearby
+            .Where(s => string.IsNullOrEmpty(roadId) || s.RoadId == roadId)
+            .Select(s => new
+            {
+                Segment = s,
+                Proj = RoadGeometry.ProjectPointToSegment(
+                    metric,
+                    new MetricPoint(s.StartPoint.X, s.StartPoint.Y),
+                    new MetricPoint(s.EndPoint.X, s.EndPoint.Y))
+            })
+            .OrderBy(x => x.Proj.DistanceMeters)
+            .FirstOrDefault()
+            ?? nearby
+                .Select(s => new
+                {
+                    Segment = s,
+                    Proj = RoadGeometry.ProjectPointToSegment(
+                        metric,
+                        new MetricPoint(s.StartPoint.X, s.StartPoint.Y),
+                        new MetricPoint(s.EndPoint.X, s.EndPoint.Y))
+                })
+                .OrderBy(x => x.Proj.DistanceMeters)
+                .FirstOrDefault();
+
+        if (bestSeg is not null)
+        {
+            segmentId = bestSeg.Segment.SegmentId;
+            tVal = bestSeg.Proj.T;
+        }
+
+        return (segmentId, tVal);
     }
 
     private static List<double[]> FlattenCorrectedPath(List<TrajectoryPointDto> points)
@@ -597,6 +674,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
             _kalmanTracker.Reset(vehicleId);
             _viterbiMatchers.TryRemove(vehicleId, out _);
             _lastConfirmedPositions.TryRemove(vehicleId, out _);
+            _latestStateTimestamps.TryRemove(vehicleId, out _);
             await _vehicleStateRepo.DeleteByVehicleIdAsync(vehicleId, ct);
             await _trackingHistoryRepo.DeleteByVehicleIdAsync(vehicleId, ct);
             await _gpsObservationRepo.DeleteByVehicleIdAsync(vehicleId, ct);
@@ -606,6 +684,7 @@ public sealed class VehicleTrackingService : IVehicleTrackingService
             _kalmanTracker.Reset();
             _viterbiMatchers.Clear();
             _lastConfirmedPositions.Clear();
+            _latestStateTimestamps.Clear();
             await _vehicleStateRepo.DeleteByVehicleIdAsync(null, ct);
             await _trackingHistoryRepo.DeleteByVehicleIdAsync(null, ct);
             await _gpsObservationRepo.DeleteByVehicleIdAsync(null, ct);

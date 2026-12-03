@@ -37,10 +37,6 @@ public sealed class TrackingHub : Hub
 
             var activeVehicles = await _vehicleTrackingService.GetAllLatestLocationsAsync(Context.ConnectionAborted);
             await Clients.Caller.SendAsync("vehicles:init", activeVehicles, Context.ConnectionAborted);
-            foreach (var veh in activeVehicles)
-            {
-                await Clients.Caller.SendAsync("vehicle:update", veh, Context.ConnectionAborted);
-            }
         }
         catch (Exception ex)
         {

@@ -516,6 +516,82 @@ public sealed class AlgorithmUnitTests
         }
     }
 
+    [Fact]
+    public void RoadNetworkGraph_SanitizedOnRoadPath_HasZeroOffRoadChordsAcrossAllSegmentPairs()
+    {
+        string fixturesDir = Path.Combine(AppContext.BaseDirectory, "Fixtures");
+        var roads = JsonSerializer.Deserialize<List<Road>>(File.ReadAllText(Path.Combine(fixturesDir, "roads.json")), JsonOptions)!;
+        foreach (var r in roads)
+        {
+            if (string.IsNullOrEmpty(r.RoadId)) r.RoadId = r.Id ?? "";
+            if (string.IsNullOrEmpty(r.RoadName)) r.RoadName = r.Name ?? "";
+        }
+
+        var graph = new RoadNetworkGraph();
+        graph.Build(roads);
+        var allSegs = graph.GetAllSegments();
+        var transform = CoordinateTransform.Default;
+        var segMetrics = allSegs
+            .Select(s => (A: new MetricPoint(s.StartPoint.X, s.StartPoint.Y), B: new MetricPoint(s.EndPoint.X, s.EndPoint.Y)))
+            .ToList();
+
+        double MinDistToNetwork(MetricPoint pt) =>
+            segMetrics.Min(s => RoadGeometry.ProjectPointToSegment(pt, s.A, s.B).DistanceMeters);
+
+        SnappedPosition MidpointSnap(RoadSegment seg)
+        {
+            var m = new MetricPoint((seg.StartPoint.X + seg.EndPoint.X) * 0.5, (seg.StartPoint.Y + seg.EndPoint.Y) * 0.5);
+            var geo = transform.MetricToGeo(m.X, m.Y);
+            return new SnappedPosition
+            {
+                Latitude = geo.Latitude,
+                Longitude = geo.Longitude,
+                RoadId = seg.RoadId,
+                RoadName = seg.RoadName,
+                SegmentId = seg.SegmentId,
+                T = 0.5,
+                IsSnapped = true,
+                TrackingStatus = TrackingStatus.LIVE
+            };
+        }
+
+        var snaps = allSegs.Select(MidpointSnap).ToList();
+        foreach (var posA in snaps)
+        {
+            foreach (var posB in snaps)
+            {
+                var path = graph.GetInterpolatedRoadPath(posA, posB, sanitizeDetours: true);
+                Assert.True(path.Count >= 2, $"Expected road path between {posA.SegmentId} and {posB.SegmentId}");
+
+                for (int k = 0; k < path.Count - 1; k++)
+                {
+                    var p1 = transform.GeoToMetric(path[k][0], path[k][1]);
+                    var p2 = transform.GeoToMetric(path[k + 1][0], path[k + 1][1]);
+                    var mid = new MetricPoint((p1.X + p2.X) * 0.5, (p1.Y + p2.Y) * 0.5);
+                    double midDist = MinDistToNetwork(mid);
+                    Assert.True(
+                        midDist <= 2.6,
+                        $"Off-road chord between {posA.SegmentId} -> {posB.SegmentId} at step {k}: midpoint {midDist:F2}m off road network.");
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void AdaptiveKalman_IgnoresOutOfOrderTimestampsWithoutRewindingClock()
+    {
+        var transform = CoordinateTransform.Default;
+        var kf = new AdaptiveKalmanFilter(transform: transform);
+        long tNew = 2_000_000L;
+        long tOld = 1_000_000L;
+
+        kf.Update(13.0989, 79.9045, tNew, 3.0);
+        var staleResult = kf.Update(13.0938, 79.9075, tOld, 3.0);
+
+        Assert.Equal(tNew, staleResult.TimestampMs);
+        Assert.InRange(staleResult.Latitude, 13.0988, 13.0990);
+    }
+
     private sealed class HMMMapMatcherAlias(double beta)
     {
         private readonly HmmMapMatcher _inner = new(beta: beta);
